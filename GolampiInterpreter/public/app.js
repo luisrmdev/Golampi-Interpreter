@@ -1,0 +1,387 @@
+/* ============================================
+   GOLAMPI INTERPRETER — Frontend Logic
+   ============================================ */
+
+// ─── State ───────────────────────────────────
+let lastResult = "";
+let lastErrors = [];
+let lastSymbols = [];
+let currentFile = "sin_titulo.golampi";
+
+// ─── DOM refs ────────────────────────────────
+const consolaEl = document.getElementById("txt_consola");
+const filenameLabel = document.getElementById("filename_label");
+const statusIndicator = document.getElementById("status_indicator");
+const cursorPos = document.getElementById("cursor_pos");
+const errorBadge = document.getElementById("error_count_badge");
+const fileInput = document.getElementById("file_input");
+
+// ─── CodeMirror setup ─────────────────────────
+const editor = CodeMirror.fromTextArea(document.getElementById("txt_editor"), {
+  mode: "text/x-go",
+  theme: "dracula",
+  lineNumbers: true,
+  matchBrackets: true,
+  autoCloseBrackets: true,
+  styleActiveLine: true,
+  indentUnit: 4,
+  tabSize: 4,
+  indentWithTabs: false,
+  lineWrapping: false,
+  extraKeys: {
+    F5: () => ejecutar(),
+    "Ctrl-N": () => nuevoArchivo(),
+    "Ctrl-S": () => guardarCodigo(),
+    "Ctrl-O": () => fileInput.click(),
+  },
+});
+
+// Track cursor position
+editor.on("cursorActivity", () => {
+  const { line, ch } = editor.getCursor();
+  cursorPos.textContent = `Ln ${line + 1}, Col ${ch + 1}`;
+});
+
+// Force resize on load (fixes CodeMirror height 0 bug)
+window.addEventListener("load", () => editor.refresh());
+
+// ─── Utility helpers ─────────────────────────
+
+function setStatus(mode, text) {
+  statusIndicator.className = `status-badge status-${mode}`;
+  statusIndicator.textContent = `● ${text}`;
+}
+
+function logConsola(text) {
+  consolaEl.textContent = text;
+}
+
+function clearConsola() {
+  consolaEl.textContent = "";
+}
+
+function descargar(nombre, contenido, mime = "text/plain") {
+  const blob = new Blob([contenido], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = Object.assign(document.createElement("a"), {
+    href: url,
+    download: nombre,
+  });
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ─── Tab system ──────────────────────────────
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.tab;
+    document
+      .querySelectorAll(".tab-btn")
+      .forEach((b) => b.classList.remove("active"));
+    document
+      .querySelectorAll(".tab-content")
+      .forEach((c) => c.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(`tab-${target}`).classList.add("active");
+  });
+});
+
+// ─── Toolbar buttons ─────────────────────────
+
+function nuevoArchivo() {
+  if (editor.getValue().trim()) {
+    if (!confirm("¿Limpiar el editor y empezar uno nuevo?")) return;
+  }
+  editor.setValue("");
+  currentFile = "sin_titulo.golampi";
+  filenameLabel.textContent = currentFile;
+  clearConsola();
+  resetReportes();
+  setStatus("idle", "Listo");
+  editor.focus();
+}
+
+function guardarCodigo() {
+  const contenido = editor.getValue();
+  descargar(currentFile, contenido);
+}
+
+function limpiarConsola() {
+  clearConsola();
+}
+
+// Cargar archivo
+fileInput.addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    editor.setValue(ev.target.result);
+    currentFile = file.name;
+    filenameLabel.textContent = file.name;
+    setStatus("idle", "Archivo cargado");
+    editor.focus();
+  };
+  reader.readAsText(file, "UTF-8");
+  fileInput.value = "";
+});
+
+document.getElementById("btn_nuevo").addEventListener("click", nuevoArchivo);
+document
+  .getElementById("btn_cargar")
+  .addEventListener("click", () => fileInput.click());
+document.getElementById("btn_guardar").addEventListener("click", guardarCodigo);
+document
+  .getElementById("btn_limpiar_consola")
+  .addEventListener("click", limpiarConsola);
+
+// ─── Execute ─────────────────────────────────
+
+async function ejecutar() {
+  const codigoFuente = editor.getValue();
+  if (!codigoFuente.trim()) {
+    logConsola("⚠ El editor está vacío. Escribe código para ejecutar.");
+    return;
+  }
+
+  setStatus("running", "Ejecutando...");
+  document.getElementById("btn_ejecutar").classList.add("running");
+  logConsola("Ejecutando...\n");
+
+  try {
+    const respuesta = await fetch("api.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ codigo_fuente: codigoFuente }),
+    });
+
+    if (!respuesta.ok) {
+      throw new Error(`HTTP ${respuesta.status}: ${respuesta.statusText}`);
+    }
+
+    const datos = await respuesta.json();
+    procesarRespuesta(datos);
+  } catch (error) {
+    const msg = `Error al comunicarse con el servidor:\n${error.message}`;
+    logConsola(msg);
+    setStatus("error", "Error");
+  } finally {
+    document.getElementById("btn_ejecutar").classList.remove("running");
+  }
+}
+
+document.getElementById("btn_ejecutar").addEventListener("click", ejecutar);
+
+// ─── Process API response ─────────────────────
+
+function procesarRespuesta(datos) {
+  // Console output — support both 'salida' and 'respuesta' field names
+  const salida = datos.salida ?? datos.respuesta ?? "";
+  lastResult = salida;
+  logConsola(salida || "(Sin salida)");
+
+  // Errors
+  const errores = Array.isArray(datos.errores) ? datos.errores : [];
+  lastErrors = errores;
+  renderTablaErrores(errores);
+
+  // Symbol table
+  const tabla = Array.isArray(datos.tabla) ? datos.tabla : [];
+  lastSymbols = tabla;
+  renderTablaSimbolos(tabla);
+
+  // Status
+  if (errores.length > 0) {
+    setStatus("error", `${errores.length} error(es)`);
+    // Switch to errors tab automatically
+    activateTab("errors");
+  } else {
+    setStatus("ok", "Ejecución exitosa");
+  }
+}
+
+function activateTab(id) {
+  document
+    .querySelectorAll(".tab-btn")
+    .forEach((b) => b.classList.remove("active"));
+  document
+    .querySelectorAll(".tab-content")
+    .forEach((c) => c.classList.remove("active"));
+  document.querySelector(`[data-tab="${id}"]`).classList.add("active");
+  document.getElementById(`tab-${id}`).classList.add("active");
+}
+
+// ─── Render error table ───────────────────────
+
+function renderTablaErrores(errores) {
+  const container = document.getElementById("error_table_container");
+
+  // Update badge
+  if (errores.length > 0) {
+    errorBadge.textContent = errores.length;
+    errorBadge.style.display = "inline-block";
+  } else {
+    errorBadge.style.display = "none";
+  }
+
+  if (!errores.length) {
+    container.innerHTML = `<p class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      Sin errores<br><small>El código se ejecutó sin errores.</small>
+    </p>`;
+    return;
+  }
+
+  const filas = errores
+    .map((e, i) => {
+      const tipo = (e.tipo || "")
+        .toLowerCase()
+        .replace("á", "a")
+        .replace("é", "e");
+      const cls = tipo.includes("lexico")
+        ? "error-type-lexico"
+        : tipo.includes("sintact")
+          ? "error-type-sintactico"
+          : tipo.includes("semant")
+            ? "error-type-semantico"
+            : "";
+      return `<tr>
+      <td>${i + 1}</td>
+      <td class="${cls}">${escHtml(e.tipo || "")}</td>
+      <td title="${escHtml(e.descripcion || "")}">${escHtml(e.descripcion || "")}</td>
+      <td>${e.linea ?? "-"}</td>
+      <td>${e.columna ?? "-"}</td>
+    </tr>`;
+    })
+    .join("");
+
+  container.innerHTML = `
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Tipo</th><th>Descripción</th><th>Línea</th><th>Col</th>
+        </tr>
+      </thead>
+      <tbody>${filas}</tbody>
+    </table>`;
+}
+
+// ─── Render symbols table ─────────────────────
+
+function renderTablaSimbolos(tabla) {
+  const container = document.getElementById("symbols_table_container");
+
+  if (!tabla.length) {
+    container.innerHTML = `<p class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="3" y1="9" x2="21" y2="9"></line>
+        <line x1="3" y1="15" x2="21" y2="15"></line>
+        <line x1="9" y1="3" x2="9" y2="21"></line>
+      </svg>
+      Tabla de Símbolos vacía<br><small>No se registraron identificadores.</small>
+    </p>`;
+    return;
+  }
+
+  const filas = tabla
+    .map(
+      (s) => `<tr>
+    <td title="${escHtml(s.identificador || "")}">${escHtml(s.identificador || "")}</td>
+    <td>${escHtml(s.tipo || "")}</td>
+    <td title="${escHtml(String(s.valor ?? ""))}">${escHtml(String(s.valor ?? ""))}</td>
+    <td>${escHtml(s.ambito || "")}</td>
+    <td>${s.linea ?? "-"}</td>
+    <td>${s.columna ?? "-"}</td>
+  </tr>`,
+    )
+    .join("");
+
+  container.innerHTML = `
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Identificador</th><th>Tipo</th><th>Valor</th>
+          <th>Ámbito</th><th>Línea</th><th>Col</th>
+        </tr>
+      </thead>
+      <tbody>${filas}</tbody>
+    </table>`;
+}
+
+// ─── Reset reports ────────────────────────────
+
+function resetReportes() {
+  lastResult = "";
+  lastErrors = [];
+  lastSymbols = [];
+  errorBadge.style.display = "none";
+  renderTablaErrores([]);
+  renderTablaSimbolos([]);
+}
+
+// ─── Download buttons ─────────────────────────
+
+document
+  .getElementById("btn_descargar_resultado")
+  .addEventListener("click", () => {
+    if (!lastResult) {
+      alert("No hay resultado para descargar.");
+      return;
+    }
+    descargar("resultado.txt", lastResult);
+  });
+
+document
+  .getElementById("btn_descargar_errores")
+  .addEventListener("click", () => {
+    if (!lastErrors.length) {
+      alert("No hay errores para descargar.");
+      return;
+    }
+    const csv =
+      "Numero,Tipo,Descripcion,Linea,Columna\n" +
+      lastErrors
+        .map(
+          (e, i) =>
+            `${i + 1},"${e.tipo || ""}","${e.descripcion || ""}",${e.linea || ""},${e.columna || ""}`,
+        )
+        .join("\n");
+    descargar("errores.csv", csv, "text/csv");
+  });
+
+document.getElementById("btn_descargar_tabla").addEventListener("click", () => {
+  if (!lastSymbols.length) {
+    alert("No hay tabla de símbolos para descargar.");
+    return;
+  }
+  const csv =
+    "Identificador,Tipo,Valor,Ambito,Linea,Columna\n" +
+    lastSymbols
+      .map(
+        (s) =>
+          `"${s.identificador || ""}","${s.tipo || ""}","${s.valor ?? ""}","${s.ambito || ""}",${s.linea || ""},${s.columna || ""}`,
+      )
+      .join("\n");
+  descargar("tabla_simbolos.csv", csv, "text/csv");
+});
+
+document.getElementById("btn_descargar_ast").addEventListener("click", () => {
+  alert(
+    "El AST se generará una vez el analizador sintáctico esté implementado.",
+  );
+});
+
+// ─── HTML escaping ────────────────────────────
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
