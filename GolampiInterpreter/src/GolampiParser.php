@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Generated from Golampi.g4 by ANTLR 4.13.2
+ * Generated from Golampi.g4 by ANTLR 4.13.1
  */
 
 namespace {
@@ -145,46 +145,46 @@ namespace {
 		    37, 3, 37, 467, 8, 37, 1, 37, 0, 3, 30, 56, 58, 38, 0, 2, 4, 6, 8, 
 		    10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 
 		    44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 0, 
-		    5, 1, 0, 20, 23, 1, 0, 25, 26, 2, 0, 29, 32, 40, 41, 1, 0, 34, 35, 
-		    1, 0, 36, 38, 521, 0, 79, 1, 0, 0, 0, 2, 93, 1, 0, 0, 0, 4, 95, 1, 
-		    0, 0, 0, 6, 112, 1, 0, 0, 0, 8, 114, 1, 0, 0, 0, 10, 122, 1, 0, 0, 
-		    0, 12, 130, 1, 0, 0, 0, 14, 133, 1, 0, 0, 0, 16, 186, 1, 0, 0, 0, 
-		    18, 188, 1, 0, 0, 0, 20, 195, 1, 0, 0, 0, 22, 201, 1, 0, 0, 0, 24, 
-		    209, 1, 0, 0, 0, 26, 213, 1, 0, 0, 0, 28, 217, 1, 0, 0, 0, 30, 229, 
-		    1, 0, 0, 0, 32, 241, 1, 0, 0, 0, 34, 245, 1, 0, 0, 0, 36, 248, 1, 
-		    0, 0, 0, 38, 268, 1, 0, 0, 0, 40, 270, 1, 0, 0, 0, 42, 281, 1, 0, 
-		    0, 0, 44, 287, 1, 0, 0, 0, 46, 289, 1, 0, 0, 0, 48, 319, 1, 0, 0, 
-		    0, 50, 324, 1, 0, 0, 0, 52, 326, 1, 0, 0, 0, 54, 328, 1, 0, 0, 0, 
-		    56, 346, 1, 0, 0, 0, 58, 368, 1, 0, 0, 0, 60, 401, 1, 0, 0, 0, 62, 
-		    410, 1, 0, 0, 0, 64, 412, 1, 0, 0, 0, 66, 419, 1, 0, 0, 0, 68, 437, 
-		    1, 0, 0, 0, 70, 447, 1, 0, 0, 0, 72, 459, 1, 0, 0, 0, 74, 466, 1, 
-		    0, 0, 0, 76, 78, 3, 2, 1, 0, 77, 76, 1, 0, 0, 0, 78, 81, 1, 0, 0, 
-		    0, 79, 77, 1, 0, 0, 0, 79, 80, 1, 0, 0, 0, 80, 82, 1, 0, 0, 0, 81, 
-		    79, 1, 0, 0, 0, 82, 83, 5, 0, 0, 1, 83, 1, 1, 0, 0, 0, 84, 94, 3, 
-		    4, 2, 0, 85, 87, 3, 18, 9, 0, 86, 88, 5, 50, 0, 0, 87, 86, 1, 0, 0, 
-		    0, 87, 88, 1, 0, 0, 0, 88, 94, 1, 0, 0, 0, 89, 91, 3, 20, 10, 0, 90, 
-		    92, 5, 50, 0, 0, 91, 90, 1, 0, 0, 0, 91, 92, 1, 0, 0, 0, 92, 94, 1, 
-		    0, 0, 0, 93, 84, 1, 0, 0, 0, 93, 85, 1, 0, 0, 0, 93, 89, 1, 0, 0, 
-		    0, 94, 3, 1, 0, 0, 0, 95, 96, 5, 3, 0, 0, 96, 97, 5, 57, 0, 0, 97, 
-		    99, 5, 43, 0, 0, 98, 100, 3, 10, 5, 0, 99, 98, 1, 0, 0, 0, 99, 100, 
-		    1, 0, 0, 0, 100, 101, 1, 0, 0, 0, 101, 103, 5, 44, 0, 0, 102, 104, 
-		    3, 6, 3, 0, 103, 102, 1, 0, 0, 0, 103, 104, 1, 0, 0, 0, 104, 105, 
-		    1, 0, 0, 0, 105, 106, 3, 14, 7, 0, 106, 5, 1, 0, 0, 0, 107, 113, 3, 
-		    70, 35, 0, 108, 109, 5, 43, 0, 0, 109, 110, 3, 8, 4, 0, 110, 111, 
-		    5, 44, 0, 0, 111, 113, 1, 0, 0, 0, 112, 107, 1, 0, 0, 0, 112, 108, 
-		    1, 0, 0, 0, 113, 7, 1, 0, 0, 0, 114, 119, 3, 70, 35, 0, 115, 116, 
-		    5, 49, 0, 0, 116, 118, 3, 70, 35, 0, 117, 115, 1, 0, 0, 0, 118, 121, 
-		    1, 0, 0, 0, 119, 117, 1, 0, 0, 0, 119, 120, 1, 0, 0, 0, 120, 9, 1, 
-		    0, 0, 0, 121, 119, 1, 0, 0, 0, 122, 127, 3, 12, 6, 0, 123, 124, 5, 
-		    49, 0, 0, 124, 126, 3, 12, 6, 0, 125, 123, 1, 0, 0, 0, 126, 129, 1, 
-		    0, 0, 0, 127, 125, 1, 0, 0, 0, 127, 128, 1, 0, 0, 0, 128, 11, 1, 0, 
-		    0, 0, 129, 127, 1, 0, 0, 0, 130, 131, 5, 57, 0, 0, 131, 132, 3, 70, 
-		    35, 0, 132, 13, 1, 0, 0, 0, 133, 137, 5, 45, 0, 0, 134, 136, 3, 16, 
-		    8, 0, 135, 134, 1, 0, 0, 0, 136, 139, 1, 0, 0, 0, 137, 135, 1, 0, 
-		    0, 0, 137, 138, 1, 0, 0, 0, 138, 140, 1, 0, 0, 0, 139, 137, 1, 0, 
-		    0, 0, 140, 141, 5, 46, 0, 0, 141, 15, 1, 0, 0, 0, 142, 144, 3, 18, 
-		    9, 0, 143, 145, 5, 50, 0, 0, 144, 143, 1, 0, 0, 0, 144, 145, 1, 0, 
-		    0, 0, 145, 187, 1, 0, 0, 0, 146, 148, 3, 20, 10, 0, 147, 149, 5, 50, 
+		    5, 1, 0, 20, 23, 1, 0, 25, 26, 1, 0, 36, 38, 1, 0, 34, 35, 2, 0, 29, 
+		    32, 40, 41, 521, 0, 79, 1, 0, 0, 0, 2, 93, 1, 0, 0, 0, 4, 95, 1, 0, 
+		    0, 0, 6, 112, 1, 0, 0, 0, 8, 114, 1, 0, 0, 0, 10, 122, 1, 0, 0, 0, 
+		    12, 130, 1, 0, 0, 0, 14, 133, 1, 0, 0, 0, 16, 186, 1, 0, 0, 0, 18, 
+		    188, 1, 0, 0, 0, 20, 195, 1, 0, 0, 0, 22, 201, 1, 0, 0, 0, 24, 209, 
+		    1, 0, 0, 0, 26, 213, 1, 0, 0, 0, 28, 217, 1, 0, 0, 0, 30, 229, 1, 
+		    0, 0, 0, 32, 241, 1, 0, 0, 0, 34, 245, 1, 0, 0, 0, 36, 248, 1, 0, 
+		    0, 0, 38, 268, 1, 0, 0, 0, 40, 270, 1, 0, 0, 0, 42, 281, 1, 0, 0, 
+		    0, 44, 287, 1, 0, 0, 0, 46, 289, 1, 0, 0, 0, 48, 319, 1, 0, 0, 0, 
+		    50, 324, 1, 0, 0, 0, 52, 326, 1, 0, 0, 0, 54, 328, 1, 0, 0, 0, 56, 
+		    346, 1, 0, 0, 0, 58, 368, 1, 0, 0, 0, 60, 401, 1, 0, 0, 0, 62, 410, 
+		    1, 0, 0, 0, 64, 412, 1, 0, 0, 0, 66, 419, 1, 0, 0, 0, 68, 437, 1, 
+		    0, 0, 0, 70, 447, 1, 0, 0, 0, 72, 459, 1, 0, 0, 0, 74, 466, 1, 0, 
+		    0, 0, 76, 78, 3, 2, 1, 0, 77, 76, 1, 0, 0, 0, 78, 81, 1, 0, 0, 0, 
+		    79, 77, 1, 0, 0, 0, 79, 80, 1, 0, 0, 0, 80, 82, 1, 0, 0, 0, 81, 79, 
+		    1, 0, 0, 0, 82, 83, 5, 0, 0, 1, 83, 1, 1, 0, 0, 0, 84, 94, 3, 4, 2, 
+		    0, 85, 87, 3, 18, 9, 0, 86, 88, 5, 50, 0, 0, 87, 86, 1, 0, 0, 0, 87, 
+		    88, 1, 0, 0, 0, 88, 94, 1, 0, 0, 0, 89, 91, 3, 20, 10, 0, 90, 92, 
+		    5, 50, 0, 0, 91, 90, 1, 0, 0, 0, 91, 92, 1, 0, 0, 0, 92, 94, 1, 0, 
+		    0, 0, 93, 84, 1, 0, 0, 0, 93, 85, 1, 0, 0, 0, 93, 89, 1, 0, 0, 0, 
+		    94, 3, 1, 0, 0, 0, 95, 96, 5, 3, 0, 0, 96, 97, 5, 57, 0, 0, 97, 99, 
+		    5, 43, 0, 0, 98, 100, 3, 10, 5, 0, 99, 98, 1, 0, 0, 0, 99, 100, 1, 
+		    0, 0, 0, 100, 101, 1, 0, 0, 0, 101, 103, 5, 44, 0, 0, 102, 104, 3, 
+		    6, 3, 0, 103, 102, 1, 0, 0, 0, 103, 104, 1, 0, 0, 0, 104, 105, 1, 
+		    0, 0, 0, 105, 106, 3, 14, 7, 0, 106, 5, 1, 0, 0, 0, 107, 113, 3, 70, 
+		    35, 0, 108, 109, 5, 43, 0, 0, 109, 110, 3, 8, 4, 0, 110, 111, 5, 44, 
+		    0, 0, 111, 113, 1, 0, 0, 0, 112, 107, 1, 0, 0, 0, 112, 108, 1, 0, 
+		    0, 0, 113, 7, 1, 0, 0, 0, 114, 119, 3, 70, 35, 0, 115, 116, 5, 49, 
+		    0, 0, 116, 118, 3, 70, 35, 0, 117, 115, 1, 0, 0, 0, 118, 121, 1, 0, 
+		    0, 0, 119, 117, 1, 0, 0, 0, 119, 120, 1, 0, 0, 0, 120, 9, 1, 0, 0, 
+		    0, 121, 119, 1, 0, 0, 0, 122, 127, 3, 12, 6, 0, 123, 124, 5, 49, 0, 
+		    0, 124, 126, 3, 12, 6, 0, 125, 123, 1, 0, 0, 0, 126, 129, 1, 0, 0, 
+		    0, 127, 125, 1, 0, 0, 0, 127, 128, 1, 0, 0, 0, 128, 11, 1, 0, 0, 0, 
+		    129, 127, 1, 0, 0, 0, 130, 131, 5, 57, 0, 0, 131, 132, 3, 70, 35, 
+		    0, 132, 13, 1, 0, 0, 0, 133, 137, 5, 45, 0, 0, 134, 136, 3, 16, 8, 
+		    0, 135, 134, 1, 0, 0, 0, 136, 139, 1, 0, 0, 0, 137, 135, 1, 0, 0, 
+		    0, 137, 138, 1, 0, 0, 0, 138, 140, 1, 0, 0, 0, 139, 137, 1, 0, 0, 
+		    0, 140, 141, 5, 46, 0, 0, 141, 15, 1, 0, 0, 0, 142, 144, 3, 18, 9, 
+		    0, 143, 145, 5, 50, 0, 0, 144, 143, 1, 0, 0, 0, 144, 145, 1, 0, 0, 
+		    0, 145, 187, 1, 0, 0, 0, 146, 148, 3, 20, 10, 0, 147, 149, 5, 50, 
 		    0, 0, 148, 147, 1, 0, 0, 0, 148, 149, 1, 0, 0, 0, 149, 187, 1, 0, 
 		    0, 0, 150, 152, 3, 24, 12, 0, 151, 153, 5, 50, 0, 0, 152, 151, 1, 
 		    0, 0, 0, 152, 153, 1, 0, 0, 0, 153, 187, 1, 0, 0, 0, 154, 156, 3, 
@@ -263,66 +263,66 @@ namespace {
 		    0, 0, 330, 332, 3, 56, 28, 0, 331, 329, 1, 0, 0, 0, 332, 335, 1, 0, 
 		    0, 0, 333, 331, 1, 0, 0, 0, 333, 334, 1, 0, 0, 0, 334, 55, 1, 0, 0, 
 		    0, 335, 333, 1, 0, 0, 0, 336, 337, 6, 28, -1, 0, 337, 338, 5, 35, 
-		    0, 0, 338, 347, 3, 56, 28, 5, 339, 340, 5, 39, 0, 0, 340, 347, 3, 
-		    56, 28, 4, 341, 342, 5, 42, 0, 0, 342, 347, 3, 56, 28, 3, 343, 344, 
-		    5, 36, 0, 0, 344, 347, 3, 56, 28, 2, 345, 347, 3, 58, 29, 0, 346, 
+		    0, 0, 338, 347, 3, 56, 28, 10, 339, 340, 5, 39, 0, 0, 340, 347, 3, 
+		    56, 28, 9, 341, 342, 5, 42, 0, 0, 342, 347, 3, 56, 28, 8, 343, 344, 
+		    5, 36, 0, 0, 344, 347, 3, 56, 28, 7, 345, 347, 3, 58, 29, 0, 346, 
 		    336, 1, 0, 0, 0, 346, 339, 1, 0, 0, 0, 346, 341, 1, 0, 0, 0, 346, 
 		    343, 1, 0, 0, 0, 346, 345, 1, 0, 0, 0, 347, 365, 1, 0, 0, 0, 348, 
-		    349, 10, 10, 0, 0, 349, 350, 5, 28, 0, 0, 350, 364, 3, 56, 28, 11, 
-		    351, 352, 10, 9, 0, 0, 352, 353, 5, 27, 0, 0, 353, 364, 3, 56, 28, 
-		    10, 354, 355, 10, 8, 0, 0, 355, 356, 7, 2, 0, 0, 356, 364, 3, 56, 
-		    28, 9, 357, 358, 10, 7, 0, 0, 358, 359, 7, 3, 0, 0, 359, 364, 3, 56, 
-		    28, 8, 360, 361, 10, 6, 0, 0, 361, 362, 7, 4, 0, 0, 362, 364, 3, 56, 
-		    28, 7, 363, 348, 1, 0, 0, 0, 363, 351, 1, 0, 0, 0, 363, 354, 1, 0, 
-		    0, 0, 363, 357, 1, 0, 0, 0, 363, 360, 1, 0, 0, 0, 364, 367, 1, 0, 
-		    0, 0, 365, 363, 1, 0, 0, 0, 365, 366, 1, 0, 0, 0, 366, 57, 1, 0, 0, 
-		    0, 367, 365, 1, 0, 0, 0, 368, 369, 6, 29, -1, 0, 369, 370, 3, 60, 
-		    30, 0, 370, 392, 1, 0, 0, 0, 371, 372, 10, 4, 0, 0, 372, 373, 5, 52, 
-		    0, 0, 373, 374, 5, 57, 0, 0, 374, 376, 5, 43, 0, 0, 375, 377, 3, 54, 
-		    27, 0, 376, 375, 1, 0, 0, 0, 376, 377, 1, 0, 0, 0, 377, 378, 1, 0, 
-		    0, 0, 378, 391, 5, 44, 0, 0, 379, 380, 10, 3, 0, 0, 380, 382, 5, 43, 
-		    0, 0, 381, 383, 3, 54, 27, 0, 382, 381, 1, 0, 0, 0, 382, 383, 1, 0, 
-		    0, 0, 383, 384, 1, 0, 0, 0, 384, 391, 5, 44, 0, 0, 385, 386, 10, 2, 
-		    0, 0, 386, 387, 5, 47, 0, 0, 387, 388, 3, 56, 28, 0, 388, 389, 5, 
-		    48, 0, 0, 389, 391, 1, 0, 0, 0, 390, 371, 1, 0, 0, 0, 390, 379, 1, 
-		    0, 0, 0, 390, 385, 1, 0, 0, 0, 391, 394, 1, 0, 0, 0, 392, 390, 1, 
-		    0, 0, 0, 392, 393, 1, 0, 0, 0, 393, 59, 1, 0, 0, 0, 394, 392, 1, 0, 
-		    0, 0, 395, 402, 3, 62, 31, 0, 396, 402, 5, 57, 0, 0, 397, 398, 5, 
-		    43, 0, 0, 398, 399, 3, 56, 28, 0, 399, 400, 5, 44, 0, 0, 400, 402, 
-		    1, 0, 0, 0, 401, 395, 1, 0, 0, 0, 401, 396, 1, 0, 0, 0, 401, 397, 
-		    1, 0, 0, 0, 402, 61, 1, 0, 0, 0, 403, 411, 5, 54, 0, 0, 404, 411, 
-		    5, 53, 0, 0, 405, 411, 5, 18, 0, 0, 406, 411, 5, 55, 0, 0, 407, 411, 
-		    5, 56, 0, 0, 408, 411, 5, 19, 0, 0, 409, 411, 3, 64, 32, 0, 410, 403, 
-		    1, 0, 0, 0, 410, 404, 1, 0, 0, 0, 410, 405, 1, 0, 0, 0, 410, 406, 
-		    1, 0, 0, 0, 410, 407, 1, 0, 0, 0, 410, 408, 1, 0, 0, 0, 410, 409, 
-		    1, 0, 0, 0, 411, 63, 1, 0, 0, 0, 412, 413, 3, 72, 36, 0, 413, 415, 
-		    5, 45, 0, 0, 414, 416, 3, 66, 33, 0, 415, 414, 1, 0, 0, 0, 415, 416, 
-		    1, 0, 0, 0, 416, 417, 1, 0, 0, 0, 417, 418, 5, 46, 0, 0, 418, 65, 
-		    1, 0, 0, 0, 419, 424, 3, 68, 34, 0, 420, 421, 5, 49, 0, 0, 421, 423, 
-		    3, 68, 34, 0, 422, 420, 1, 0, 0, 0, 423, 426, 1, 0, 0, 0, 424, 422, 
-		    1, 0, 0, 0, 424, 425, 1, 0, 0, 0, 425, 428, 1, 0, 0, 0, 426, 424, 
-		    1, 0, 0, 0, 427, 429, 5, 49, 0, 0, 428, 427, 1, 0, 0, 0, 428, 429, 
-		    1, 0, 0, 0, 429, 67, 1, 0, 0, 0, 430, 438, 3, 64, 32, 0, 431, 433, 
-		    5, 45, 0, 0, 432, 434, 3, 66, 33, 0, 433, 432, 1, 0, 0, 0, 433, 434, 
-		    1, 0, 0, 0, 434, 435, 1, 0, 0, 0, 435, 438, 5, 46, 0, 0, 436, 438, 
-		    3, 56, 28, 0, 437, 430, 1, 0, 0, 0, 437, 431, 1, 0, 0, 0, 437, 436, 
-		    1, 0, 0, 0, 438, 69, 1, 0, 0, 0, 439, 448, 3, 74, 37, 0, 440, 441, 
-		    5, 36, 0, 0, 441, 448, 3, 70, 35, 0, 442, 443, 5, 47, 0, 0, 443, 444, 
-		    3, 56, 28, 0, 444, 445, 5, 48, 0, 0, 445, 446, 3, 70, 35, 0, 446, 
-		    448, 1, 0, 0, 0, 447, 439, 1, 0, 0, 0, 447, 440, 1, 0, 0, 0, 447, 
-		    442, 1, 0, 0, 0, 448, 71, 1, 0, 0, 0, 449, 450, 5, 47, 0, 0, 450, 
-		    451, 3, 56, 28, 0, 451, 452, 5, 48, 0, 0, 452, 453, 3, 72, 36, 0, 
-		    453, 460, 1, 0, 0, 0, 454, 455, 5, 47, 0, 0, 455, 456, 3, 56, 28, 
-		    0, 456, 457, 5, 48, 0, 0, 457, 458, 3, 74, 37, 0, 458, 460, 1, 0, 
-		    0, 0, 459, 449, 1, 0, 0, 0, 459, 454, 1, 0, 0, 0, 460, 73, 1, 0, 0, 
-		    0, 461, 467, 5, 13, 0, 0, 462, 467, 5, 14, 0, 0, 463, 467, 5, 15, 
-		    0, 0, 464, 467, 5, 16, 0, 0, 465, 467, 5, 17, 0, 0, 466, 461, 1, 0, 
-		    0, 0, 466, 462, 1, 0, 0, 0, 466, 463, 1, 0, 0, 0, 466, 464, 1, 0, 
-		    0, 0, 466, 465, 1, 0, 0, 0, 467, 75, 1, 0, 0, 0, 56, 79, 87, 91, 93, 
-		    99, 103, 112, 119, 127, 137, 144, 148, 152, 156, 160, 164, 171, 175, 
-		    179, 183, 186, 193, 206, 222, 229, 238, 254, 256, 268, 273, 281, 287, 
-		    291, 297, 308, 316, 319, 324, 333, 346, 363, 365, 376, 382, 390, 392, 
-		    401, 410, 415, 424, 428, 433, 437, 447, 459, 466];
+		    349, 10, 6, 0, 0, 349, 350, 7, 2, 0, 0, 350, 364, 3, 56, 28, 7, 351, 
+		    352, 10, 5, 0, 0, 352, 353, 7, 3, 0, 0, 353, 364, 3, 56, 28, 6, 354, 
+		    355, 10, 4, 0, 0, 355, 356, 7, 4, 0, 0, 356, 364, 3, 56, 28, 5, 357, 
+		    358, 10, 3, 0, 0, 358, 359, 5, 27, 0, 0, 359, 364, 3, 56, 28, 4, 360, 
+		    361, 10, 2, 0, 0, 361, 362, 5, 28, 0, 0, 362, 364, 3, 56, 28, 3, 363, 
+		    348, 1, 0, 0, 0, 363, 351, 1, 0, 0, 0, 363, 354, 1, 0, 0, 0, 363, 
+		    357, 1, 0, 0, 0, 363, 360, 1, 0, 0, 0, 364, 367, 1, 0, 0, 0, 365, 
+		    363, 1, 0, 0, 0, 365, 366, 1, 0, 0, 0, 366, 57, 1, 0, 0, 0, 367, 365, 
+		    1, 0, 0, 0, 368, 369, 6, 29, -1, 0, 369, 370, 3, 60, 30, 0, 370, 392, 
+		    1, 0, 0, 0, 371, 372, 10, 4, 0, 0, 372, 373, 5, 52, 0, 0, 373, 374, 
+		    5, 57, 0, 0, 374, 376, 5, 43, 0, 0, 375, 377, 3, 54, 27, 0, 376, 375, 
+		    1, 0, 0, 0, 376, 377, 1, 0, 0, 0, 377, 378, 1, 0, 0, 0, 378, 391, 
+		    5, 44, 0, 0, 379, 380, 10, 3, 0, 0, 380, 382, 5, 43, 0, 0, 381, 383, 
+		    3, 54, 27, 0, 382, 381, 1, 0, 0, 0, 382, 383, 1, 0, 0, 0, 383, 384, 
+		    1, 0, 0, 0, 384, 391, 5, 44, 0, 0, 385, 386, 10, 2, 0, 0, 386, 387, 
+		    5, 47, 0, 0, 387, 388, 3, 56, 28, 0, 388, 389, 5, 48, 0, 0, 389, 391, 
+		    1, 0, 0, 0, 390, 371, 1, 0, 0, 0, 390, 379, 1, 0, 0, 0, 390, 385, 
+		    1, 0, 0, 0, 391, 394, 1, 0, 0, 0, 392, 390, 1, 0, 0, 0, 392, 393, 
+		    1, 0, 0, 0, 393, 59, 1, 0, 0, 0, 394, 392, 1, 0, 0, 0, 395, 402, 3, 
+		    62, 31, 0, 396, 402, 5, 57, 0, 0, 397, 398, 5, 43, 0, 0, 398, 399, 
+		    3, 56, 28, 0, 399, 400, 5, 44, 0, 0, 400, 402, 1, 0, 0, 0, 401, 395, 
+		    1, 0, 0, 0, 401, 396, 1, 0, 0, 0, 401, 397, 1, 0, 0, 0, 402, 61, 1, 
+		    0, 0, 0, 403, 411, 5, 54, 0, 0, 404, 411, 5, 53, 0, 0, 405, 411, 5, 
+		    18, 0, 0, 406, 411, 5, 55, 0, 0, 407, 411, 5, 56, 0, 0, 408, 411, 
+		    5, 19, 0, 0, 409, 411, 3, 64, 32, 0, 410, 403, 1, 0, 0, 0, 410, 404, 
+		    1, 0, 0, 0, 410, 405, 1, 0, 0, 0, 410, 406, 1, 0, 0, 0, 410, 407, 
+		    1, 0, 0, 0, 410, 408, 1, 0, 0, 0, 410, 409, 1, 0, 0, 0, 411, 63, 1, 
+		    0, 0, 0, 412, 413, 3, 72, 36, 0, 413, 415, 5, 45, 0, 0, 414, 416, 
+		    3, 66, 33, 0, 415, 414, 1, 0, 0, 0, 415, 416, 1, 0, 0, 0, 416, 417, 
+		    1, 0, 0, 0, 417, 418, 5, 46, 0, 0, 418, 65, 1, 0, 0, 0, 419, 424, 
+		    3, 68, 34, 0, 420, 421, 5, 49, 0, 0, 421, 423, 3, 68, 34, 0, 422, 
+		    420, 1, 0, 0, 0, 423, 426, 1, 0, 0, 0, 424, 422, 1, 0, 0, 0, 424, 
+		    425, 1, 0, 0, 0, 425, 428, 1, 0, 0, 0, 426, 424, 1, 0, 0, 0, 427, 
+		    429, 5, 49, 0, 0, 428, 427, 1, 0, 0, 0, 428, 429, 1, 0, 0, 0, 429, 
+		    67, 1, 0, 0, 0, 430, 438, 3, 64, 32, 0, 431, 433, 5, 45, 0, 0, 432, 
+		    434, 3, 66, 33, 0, 433, 432, 1, 0, 0, 0, 433, 434, 1, 0, 0, 0, 434, 
+		    435, 1, 0, 0, 0, 435, 438, 5, 46, 0, 0, 436, 438, 3, 56, 28, 0, 437, 
+		    430, 1, 0, 0, 0, 437, 431, 1, 0, 0, 0, 437, 436, 1, 0, 0, 0, 438, 
+		    69, 1, 0, 0, 0, 439, 448, 3, 74, 37, 0, 440, 441, 5, 36, 0, 0, 441, 
+		    448, 3, 70, 35, 0, 442, 443, 5, 47, 0, 0, 443, 444, 3, 56, 28, 0, 
+		    444, 445, 5, 48, 0, 0, 445, 446, 3, 70, 35, 0, 446, 448, 1, 0, 0, 
+		    0, 447, 439, 1, 0, 0, 0, 447, 440, 1, 0, 0, 0, 447, 442, 1, 0, 0, 
+		    0, 448, 71, 1, 0, 0, 0, 449, 450, 5, 47, 0, 0, 450, 451, 3, 56, 28, 
+		    0, 451, 452, 5, 48, 0, 0, 452, 453, 3, 72, 36, 0, 453, 460, 1, 0, 
+		    0, 0, 454, 455, 5, 47, 0, 0, 455, 456, 3, 56, 28, 0, 456, 457, 5, 
+		    48, 0, 0, 457, 458, 3, 74, 37, 0, 458, 460, 1, 0, 0, 0, 459, 449, 
+		    1, 0, 0, 0, 459, 454, 1, 0, 0, 0, 460, 73, 1, 0, 0, 0, 461, 467, 5, 
+		    13, 0, 0, 462, 467, 5, 14, 0, 0, 463, 467, 5, 15, 0, 0, 464, 467, 
+		    5, 16, 0, 0, 465, 467, 5, 17, 0, 0, 466, 461, 1, 0, 0, 0, 466, 462, 
+		    1, 0, 0, 0, 466, 463, 1, 0, 0, 0, 466, 464, 1, 0, 0, 0, 466, 465, 
+		    1, 0, 0, 0, 467, 75, 1, 0, 0, 0, 56, 79, 87, 91, 93, 99, 103, 112, 
+		    119, 127, 137, 144, 148, 152, 156, 160, 164, 171, 175, 179, 183, 186, 
+		    193, 206, 222, 229, 238, 254, 256, 268, 273, 281, 287, 291, 297, 308, 
+		    316, 319, 324, 333, 346, 363, 365, 376, 382, 390, 392, 401, 410, 415, 
+		    424, 428, 433, 437, 447, 459, 466];
 		protected static $atn;
 		protected static $decisionToDFA;
 		protected static $sharedContextCache;
@@ -342,7 +342,7 @@ namespace {
 				return;
 			}
 
-			RuntimeMetaData::checkVersion('4.13.2', RuntimeMetaData::VERSION);
+			RuntimeMetaData::checkVersion('4.13.1', RuntimeMetaData::VERSION);
 
 			$atn = (new ATNDeserializer())->deserialize(self::SERIALIZED_ATN);
 
@@ -1787,7 +1787,7 @@ namespace {
 				    	$this->setState(337);
 				    	$this->match(self::MINUS);
 				    	$this->setState(338);
-				    	$this->recursiveExpr(5);
+				    	$this->recursiveExpr(10);
 				    	break;
 
 				    case self::BANG:
@@ -1797,7 +1797,7 @@ namespace {
 				    	$this->setState(339);
 				    	$this->match(self::BANG);
 				    	$this->setState(340);
-				    	$this->recursiveExpr(4);
+				    	$this->recursiveExpr(9);
 				    	break;
 
 				    case self::AMP:
@@ -1807,7 +1807,7 @@ namespace {
 				    	$this->setState(341);
 				    	$this->match(self::AMP);
 				    	$this->setState(342);
-				    	$this->recursiveExpr(3);
+				    	$this->recursiveExpr(8);
 				    	break;
 
 				    case self::STAR:
@@ -1817,7 +1817,7 @@ namespace {
 				    	$this->setState(343);
 				    	$this->match(self::STAR);
 				    	$this->setState(344);
-				    	$this->recursiveExpr(2);
+				    	$this->recursiveExpr(7);
 				    	break;
 
 				    case self::BOOL_LIT:
@@ -1857,31 +1857,57 @@ namespace {
 
 						switch ($this->getInterpreter()->adaptivePredict($this->input, 40, $this->ctx)) {
 							case 1:
-							    $localContext = new Context\OrExprContext(new Context\ExprContext($parentContext, $parentState));
+							    $localContext = new Context\MultiplicativeExprContext(new Context\ExprContext($parentContext, $parentState));
 							    $this->pushNewRecursionContext($localContext, $startState, self::RULE_expr);
 							    $this->setState(348);
 
-							    if (!($this->precpred($this->ctx, 10))) {
-							        throw new FailedPredicateException($this, "\\\$this->precpred(\\\$this->ctx, 10)");
+							    if (!($this->precpred($this->ctx, 6))) {
+							        throw new FailedPredicateException($this, "\\\$this->precpred(\\\$this->ctx, 6)");
 							    }
 							    $this->setState(349);
-							    $this->match(self::OR);
+
+							    $localContext->op = $this->input->LT(1);
+							    $_la = $this->input->LA(1);
+
+							    if (!(((($_la) & ~0x3f) === 0 && ((1 << $_la) & 481036337152) !== 0))) {
+							    	    $localContext->op = $this->errorHandler->recoverInline($this);
+							    } else {
+							    	if ($this->input->LA(1) === Token::EOF) {
+							    	    $this->matchedEOF = true;
+							        }
+
+							    	$this->errorHandler->reportMatch($this);
+							    	$this->consume();
+							    }
 							    $this->setState(350);
-							    $this->recursiveExpr(11);
+							    $this->recursiveExpr(7);
 							break;
 
 							case 2:
-							    $localContext = new Context\AndExprContext(new Context\ExprContext($parentContext, $parentState));
+							    $localContext = new Context\AdditiveExprContext(new Context\ExprContext($parentContext, $parentState));
 							    $this->pushNewRecursionContext($localContext, $startState, self::RULE_expr);
 							    $this->setState(351);
 
-							    if (!($this->precpred($this->ctx, 9))) {
-							        throw new FailedPredicateException($this, "\\\$this->precpred(\\\$this->ctx, 9)");
+							    if (!($this->precpred($this->ctx, 5))) {
+							        throw new FailedPredicateException($this, "\\\$this->precpred(\\\$this->ctx, 5)");
 							    }
 							    $this->setState(352);
-							    $this->match(self::AND);
+
+							    $localContext->op = $this->input->LT(1);
+							    $_la = $this->input->LA(1);
+
+							    if (!($_la === self::PLUS || $_la === self::MINUS)) {
+							    	    $localContext->op = $this->errorHandler->recoverInline($this);
+							    } else {
+							    	if ($this->input->LA(1) === Token::EOF) {
+							    	    $this->matchedEOF = true;
+							        }
+
+							    	$this->errorHandler->reportMatch($this);
+							    	$this->consume();
+							    }
 							    $this->setState(353);
-							    $this->recursiveExpr(10);
+							    $this->recursiveExpr(6);
 							break;
 
 							case 3:
@@ -1889,8 +1915,8 @@ namespace {
 							    $this->pushNewRecursionContext($localContext, $startState, self::RULE_expr);
 							    $this->setState(354);
 
-							    if (!($this->precpred($this->ctx, 8))) {
-							        throw new FailedPredicateException($this, "\\\$this->precpred(\\\$this->ctx, 8)");
+							    if (!($this->precpred($this->ctx, 4))) {
+							        throw new FailedPredicateException($this, "\\\$this->precpred(\\\$this->ctx, 4)");
 							    }
 							    $this->setState(355);
 
@@ -1908,61 +1934,35 @@ namespace {
 							    	$this->consume();
 							    }
 							    $this->setState(356);
-							    $this->recursiveExpr(9);
+							    $this->recursiveExpr(5);
 							break;
 
 							case 4:
-							    $localContext = new Context\AdditiveExprContext(new Context\ExprContext($parentContext, $parentState));
+							    $localContext = new Context\AndExprContext(new Context\ExprContext($parentContext, $parentState));
 							    $this->pushNewRecursionContext($localContext, $startState, self::RULE_expr);
 							    $this->setState(357);
 
-							    if (!($this->precpred($this->ctx, 7))) {
-							        throw new FailedPredicateException($this, "\\\$this->precpred(\\\$this->ctx, 7)");
+							    if (!($this->precpred($this->ctx, 3))) {
+							        throw new FailedPredicateException($this, "\\\$this->precpred(\\\$this->ctx, 3)");
 							    }
 							    $this->setState(358);
-
-							    $localContext->op = $this->input->LT(1);
-							    $_la = $this->input->LA(1);
-
-							    if (!($_la === self::PLUS || $_la === self::MINUS)) {
-							    	    $localContext->op = $this->errorHandler->recoverInline($this);
-							    } else {
-							    	if ($this->input->LA(1) === Token::EOF) {
-							    	    $this->matchedEOF = true;
-							        }
-
-							    	$this->errorHandler->reportMatch($this);
-							    	$this->consume();
-							    }
+							    $this->match(self::AND);
 							    $this->setState(359);
-							    $this->recursiveExpr(8);
+							    $this->recursiveExpr(4);
 							break;
 
 							case 5:
-							    $localContext = new Context\MultiplicativeExprContext(new Context\ExprContext($parentContext, $parentState));
+							    $localContext = new Context\OrExprContext(new Context\ExprContext($parentContext, $parentState));
 							    $this->pushNewRecursionContext($localContext, $startState, self::RULE_expr);
 							    $this->setState(360);
 
-							    if (!($this->precpred($this->ctx, 6))) {
-							        throw new FailedPredicateException($this, "\\\$this->precpred(\\\$this->ctx, 6)");
+							    if (!($this->precpred($this->ctx, 2))) {
+							        throw new FailedPredicateException($this, "\\\$this->precpred(\\\$this->ctx, 2)");
 							    }
 							    $this->setState(361);
-
-							    $localContext->op = $this->input->LT(1);
-							    $_la = $this->input->LA(1);
-
-							    if (!(((($_la) & ~0x3f) === 0 && ((1 << $_la) & 481036337152) !== 0))) {
-							    	    $localContext->op = $this->errorHandler->recoverInline($this);
-							    } else {
-							    	if ($this->input->LA(1) === Token::EOF) {
-							    	    $this->matchedEOF = true;
-							        }
-
-							    	$this->errorHandler->reportMatch($this);
-							    	$this->consume();
-							    }
+							    $this->match(self::OR);
 							    $this->setState(362);
-							    $this->recursiveExpr(7);
+							    $this->recursiveExpr(3);
 							break;
 						} 
 					}
@@ -2594,19 +2594,19 @@ namespace {
 		{
 			switch ($predicateIndex) {
 			    case 1:
-			        return $this->precpred($this->ctx, 10);
+			        return $this->precpred($this->ctx, 6);
 
 			    case 2:
-			        return $this->precpred($this->ctx, 9);
+			        return $this->precpred($this->ctx, 5);
 
 			    case 3:
-			        return $this->precpred($this->ctx, 8);
+			        return $this->precpred($this->ctx, 4);
 
 			    case 4:
-			        return $this->precpred($this->ctx, 7);
+			        return $this->precpred($this->ctx, 3);
 
 			    case 5:
-			        return $this->precpred($this->ctx, 6);
+			        return $this->precpred($this->ctx, 2);
 			}
 
 			return true;
@@ -2637,6 +2637,7 @@ namespace Context {
 	use Antlr\Antlr4\Runtime\Tree\TerminalNode;
 	use Antlr\Antlr4\Runtime\Tree\ParseTreeListener;
 	use GolampiParser;
+	use GolampiVisitor;
 	use GolampiListener;
 
 	class ProgramContext extends ParserRuleContext
@@ -2680,6 +2681,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitProgram($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitProgram($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -2727,6 +2737,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitTopDecl($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitTopDecl($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -2790,6 +2809,15 @@ namespace Context {
 			    $listener->exitFuncDecl($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitFuncDecl($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class ReturnTypeContext extends ParserRuleContext
@@ -2836,6 +2864,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitReturnType($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitReturnType($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -2888,6 +2925,15 @@ namespace Context {
 			    $listener->exitTypeList($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitTypeList($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class ParamListContext extends ParserRuleContext
@@ -2939,6 +2985,15 @@ namespace Context {
 			    $listener->exitParamList($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitParamList($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class ParamContext extends ParserRuleContext
@@ -2975,6 +3030,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitParam($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitParam($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -3024,6 +3088,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitBlock($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitBlock($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -3078,6 +3151,15 @@ namespace Context {
 			    $listener->exitStmtReturn($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtReturn($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class StmtContinueContext extends StmtContext
@@ -3112,6 +3194,15 @@ namespace Context {
 			    $listener->exitStmtContinue($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtContinue($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class StmtBlockContext extends StmtContext
@@ -3140,6 +3231,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitStmtBlock($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtBlock($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -3175,6 +3275,15 @@ namespace Context {
 			    $listener->exitStmtExpr($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtExpr($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class StmtForContext extends StmtContext
@@ -3203,6 +3312,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitStmtFor($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtFor($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -3238,6 +3356,15 @@ namespace Context {
 			    $listener->exitStmtAssign($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtAssign($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class StmtVarDeclContext extends StmtContext
@@ -3271,6 +3398,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitStmtVarDecl($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtVarDecl($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -3306,6 +3442,15 @@ namespace Context {
 			    $listener->exitStmtAugAssign($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtAugAssign($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class StmtShortVarDeclContext extends StmtContext
@@ -3340,6 +3485,15 @@ namespace Context {
 			    $listener->exitStmtShortVarDecl($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtShortVarDecl($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class StmtSwitchContext extends StmtContext
@@ -3369,6 +3523,15 @@ namespace Context {
 			    $listener->exitStmtSwitch($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtSwitch($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class StmtIfContext extends StmtContext
@@ -3397,6 +3560,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitStmtIf($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtIf($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -3432,6 +3604,15 @@ namespace Context {
 			    $listener->exitStmtIncDec($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtIncDec($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class StmtBreakContext extends StmtContext
@@ -3466,6 +3647,15 @@ namespace Context {
 			    $listener->exitStmtBreak($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtBreak($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class StmtConstDeclContext extends StmtContext
@@ -3499,6 +3689,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitStmtConstDecl($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStmtConstDecl($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -3552,6 +3751,15 @@ namespace Context {
 			    $listener->exitVarDecl($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitVarDecl($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class ConstDeclContext extends ParserRuleContext
@@ -3604,6 +3812,15 @@ namespace Context {
 			    $listener->exitConstDecl($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitConstDecl($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class IdListContext extends ParserRuleContext
@@ -3655,6 +3872,15 @@ namespace Context {
 			    $listener->exitIdList($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitIdList($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class ShortVarDeclContext extends ParserRuleContext
@@ -3697,6 +3923,15 @@ namespace Context {
 			    $listener->exitShortVarDecl($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitShortVarDecl($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class AssignStmtContext extends ParserRuleContext
@@ -3738,6 +3973,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitAssignStmt($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitAssignStmt($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -3789,6 +4033,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitLvalueList($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitLvalueList($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -3843,6 +4096,15 @@ namespace Context {
 			    $listener->exitDerefLvalue($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitDerefLvalue($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class IndexLvalueContext extends LvalueContext
@@ -3887,6 +4149,15 @@ namespace Context {
 			    $listener->exitIndexLvalue($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitIndexLvalue($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class SimpleLvalueContext extends LvalueContext
@@ -3915,6 +4186,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitSimpleLvalue($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitSimpleLvalue($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -3978,6 +4258,15 @@ namespace Context {
 			    $listener->exitAugAssignStmt($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitAugAssignStmt($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class IncDecStmtContext extends ParserRuleContext
@@ -4024,6 +4313,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitIncDecStmt($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitIncDecStmt($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -4084,6 +4382,15 @@ namespace Context {
 			    $listener->exitIfStmt($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitIfStmt($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class ForStmtContext extends ParserRuleContext
@@ -4142,6 +4449,15 @@ namespace Context {
 			    $listener->exitForWhile($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitForWhile($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class ForClassicContext extends ForStmtContext
@@ -4181,6 +4497,15 @@ namespace Context {
 			    $listener->exitForClassic($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitForClassic($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class ForInfiniteContext extends ForStmtContext
@@ -4214,6 +4539,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitForInfinite($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitForInfinite($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -4269,6 +4603,15 @@ namespace Context {
 			    $listener->exitForClause($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitForClause($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class ForInitContext extends ParserRuleContext
@@ -4312,6 +4655,15 @@ namespace Context {
 			    $listener->exitForInitEmpty($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitForInitEmpty($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class ForInitAssignContext extends ForInitContext
@@ -4341,6 +4693,15 @@ namespace Context {
 			    $listener->exitForInitAssign($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitForInitAssign($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class ForInitShortContext extends ForInitContext
@@ -4369,6 +4730,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitForInitShort($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitForInitShort($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -4413,6 +4783,15 @@ namespace Context {
 			    $listener->exitForPostEmpty($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitForPostEmpty($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class ForPostIncDecContext extends ForPostContext
@@ -4441,6 +4820,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitForPostIncDec($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitForPostIncDec($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -4471,6 +4859,15 @@ namespace Context {
 			    $listener->exitForPostAssign($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitForPostAssign($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class ForPostAugAssignContext extends ForPostContext
@@ -4499,6 +4896,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitForPostAugAssign($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitForPostAugAssign($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -4558,6 +4964,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitSwitchStmt($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitSwitchStmt($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -4629,6 +5044,15 @@ namespace Context {
 			    $listener->exitSwitchCase($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitSwitchCase($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class SwitchDefaultContext extends CaseClauseContext
@@ -4674,6 +5098,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitSwitchDefault($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitSwitchDefault($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -4723,6 +5156,15 @@ namespace Context {
 			    $listener->exitReturnVoid($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitReturnVoid($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class ReturnWithValueContext extends ReturnStmtContext
@@ -4757,6 +5199,15 @@ namespace Context {
 			    $listener->exitReturnWithValue($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitReturnWithValue($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class ExprStmtContext extends ParserRuleContext
@@ -4788,6 +5239,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitExprStmt($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitExprStmt($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -4840,6 +5300,15 @@ namespace Context {
 			    $listener->exitExprList($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitExprList($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class ExprContext extends ParserRuleContext
@@ -4888,6 +5357,15 @@ namespace Context {
 			    $listener->exitPrimaryExprRule($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitPrimaryExprRule($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class AndExprContext extends ExprContext
@@ -4928,6 +5406,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitAndExpr($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitAndExpr($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -4985,6 +5472,15 @@ namespace Context {
 			    $listener->exitMultiplicativeExpr($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitMultiplicativeExpr($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class UnaryNotContext extends ExprContext
@@ -5018,6 +5514,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitUnaryNot($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitUnaryNot($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -5070,6 +5575,15 @@ namespace Context {
 			    $listener->exitAdditiveExpr($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitAdditiveExpr($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class AddressOfContext extends ExprContext
@@ -5104,6 +5618,15 @@ namespace Context {
 			    $listener->exitAddressOf($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitAddressOf($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class UnaryMinusContext extends ExprContext
@@ -5137,6 +5660,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitUnaryMinus($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitUnaryMinus($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -5209,6 +5741,15 @@ namespace Context {
 			    $listener->exitRelationalExpr($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitRelationalExpr($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class OrExprContext extends ExprContext
@@ -5250,6 +5791,15 @@ namespace Context {
 			    $listener->exitOrExpr($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitOrExpr($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class DerefContext extends ExprContext
@@ -5283,6 +5833,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitDeref($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitDeref($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -5332,6 +5891,15 @@ namespace Context {
 			    $listener->exitOperandExpr($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitOperandExpr($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class CallExprContext extends PrimaryExprContext
@@ -5376,6 +5944,15 @@ namespace Context {
 			    $listener->exitCallExpr($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitCallExpr($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class IndexExprContext extends PrimaryExprContext
@@ -5419,6 +5996,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitIndexExpr($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitIndexExpr($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -5474,6 +6060,15 @@ namespace Context {
 			    $listener->exitMethodCallExpr($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitMethodCallExpr($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class OperandContext extends ParserRuleContext
@@ -5522,6 +6117,15 @@ namespace Context {
 			    $listener->exitLiteralOperand($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitLiteralOperand($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class ParenExprContext extends OperandContext
@@ -5561,6 +6165,15 @@ namespace Context {
 			    $listener->exitParenExpr($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitParenExpr($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class IdentOperandContext extends OperandContext
@@ -5589,6 +6202,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitIdentOperand($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitIdentOperand($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -5638,6 +6260,15 @@ namespace Context {
 			    $listener->exitFloatLit($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitFloatLit($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class NilLitContext extends LiteralContext
@@ -5666,6 +6297,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitNilLit($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitNilLit($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -5696,6 +6336,15 @@ namespace Context {
 			    $listener->exitIntLit($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitIntLit($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class ArrayLiteralContext extends LiteralContext
@@ -5724,6 +6373,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitArrayLiteral($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitArrayLiteral($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -5754,6 +6412,15 @@ namespace Context {
 			    $listener->exitBoolLit($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitBoolLit($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class RuneLitContext extends LiteralContext
@@ -5783,6 +6450,15 @@ namespace Context {
 			    $listener->exitRuneLit($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitRuneLit($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class StringLitContext extends LiteralContext
@@ -5811,6 +6487,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitStringLit($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStringLit($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -5858,6 +6543,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitArrayLit($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitArrayLit($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -5910,6 +6604,15 @@ namespace Context {
 			    $listener->exitArrayElements($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitArrayElements($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	} 
 
 	class ArrayElementContext extends ParserRuleContext
@@ -5958,6 +6661,15 @@ namespace Context {
 			    $listener->exitExprArrayElement($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitExprArrayElement($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class ImplicitArrayElementContext extends ArrayElementContext
@@ -5997,6 +6709,15 @@ namespace Context {
 			    $listener->exitImplicitArrayElement($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitImplicitArrayElement($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class ExplicitArrayElementContext extends ArrayElementContext
@@ -6025,6 +6746,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitExplicitArrayElement($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitExplicitArrayElement($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -6089,6 +6819,15 @@ namespace Context {
 			    $listener->exitTypeArray($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitTypeArray($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class TypePointerContext extends Type_Context
@@ -6123,6 +6862,15 @@ namespace Context {
 			    $listener->exitTypePointer($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitTypePointer($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class TypePrimitiveContext extends Type_Context
@@ -6151,6 +6899,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitTypePrimitive($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitTypePrimitive($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -6215,6 +6972,15 @@ namespace Context {
 			    $listener->exitMultiDimArrayType($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitMultiDimArrayType($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class BaseDimArrayTypeContext extends ArrayTypeContext
@@ -6258,6 +7024,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitBaseDimArrayType($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitBaseDimArrayType($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 
@@ -6307,6 +7082,15 @@ namespace Context {
 			    $listener->exitFloat32Type($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitFloat32Type($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class BoolTypeContext extends PrimitiveTypeContext
@@ -6335,6 +7119,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitBoolType($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitBoolType($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	}
 
@@ -6365,6 +7158,15 @@ namespace Context {
 			    $listener->exitRuneType($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitRuneType($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class StringTypeContext extends PrimitiveTypeContext
@@ -6394,6 +7196,15 @@ namespace Context {
 			    $listener->exitStringType($this);
 		    }
 		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitStringType($this);
+		    }
+
+			return $visitor->visitChildren($this);
+		}
 	}
 
 	class Int32TypeContext extends PrimitiveTypeContext
@@ -6422,6 +7233,15 @@ namespace Context {
 			if ($listener instanceof GolampiListener) {
 			    $listener->exitInt32Type($this);
 		    }
+		}
+
+		public function accept(ParseTreeVisitor $visitor): mixed
+		{
+			if ($visitor instanceof GolampiVisitor) {
+			    return $visitor->visitInt32Type($this);
+		    }
+
+			return $visitor->visitChildren($this);
 		}
 	} 
 }

@@ -275,15 +275,15 @@ exprList
     ;
 
 expr
-    : expr OR  expr                                             # OrExpr
-    | expr AND expr                                             # AndExpr
-    | expr op=(EQ | NEQ | LT | LE | GT | GE) expr              # RelationalExpr
-    | expr op=(PLUS | MINUS) expr                               # AdditiveExpr
-    | expr op=(STAR | SLASH | PERCENT) expr                     # MultiplicativeExpr
-    | MINUS expr                                                # UnaryMinus
+    : MINUS expr                                                # UnaryMinus
     | BANG  expr                                                # UnaryNot
     | AMP   expr                                                # AddressOf
     | STAR  expr                                                # Deref
+    | expr op=(STAR | SLASH | PERCENT) expr                     # MultiplicativeExpr
+    | expr op=(PLUS | MINUS) expr                               # AdditiveExpr
+    | expr op=(EQ | NEQ | LT | LE | GT | GE) expr              # RelationalExpr
+    | expr AND expr                                             # AndExpr
+    | expr OR  expr                                             # OrExpr
     | primaryExpr                                               # PrimaryExprRule
     ;
 

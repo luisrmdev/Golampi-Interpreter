@@ -181,6 +181,7 @@ class GolampiInterpreter
 
         // Construir scope local
         $this->env->pushScope($name);
+        $retVals = [];
         try {
             // Vincular parámetros
             $params = $fn->paramList() ? $fn->paramList()->param() : [];
@@ -199,15 +200,13 @@ class GolampiInterpreter
 
             // Ejecutar cuerpo
             $this->execBlock($fn->block());
-            return [];
 
         } catch (ReturnSignal $sig) {
+            $retVals = $sig->values;
+        } finally {
             $this->env->popScope();
-            return $sig->values;
         }
-        // popScope happens in catch or finally; executed when no return was thrown
-        $this->env->popScope();
-        return [];
+        return $retVals;
     }
 
     // ─── Ejecución de bloques ─────────────────────────────────────────────────
@@ -231,6 +230,19 @@ class GolampiInterpreter
     // ─── Dispatch de sentencias ───────────────────────────────────────────────
 
     private function execStmt($stmt): void
+    {
+        // Las señales de control de flujo (return/break/continue) siempre burbujean.
+        // Los SemanticError se registran y la ejecución continúa con la siguiente sentencia.
+        try {
+            $this->execStmtInner($stmt);
+        } catch (ReturnSignal | BreakSignal | ContinueSignal $sig) {
+            throw $sig;  // re-lanzar señales de control
+        } catch (SemanticError $e) {
+            $this->addError('Semántico', $e->getMessage(), $e->line, $e->col);
+        }
+    }
+
+    private function execStmtInner($stmt): void
     {
         if ($stmt instanceof StmtVarDeclContext) {
             $this->execVarDecl($stmt->varDecl());
@@ -277,8 +289,15 @@ class GolampiInterpreter
             if (isset($exprs[$i])) {
                 $val = $this->evalExpr($exprs[$i]);
                 $this->env->define($name, $type, $val, false, $line, $col);
+            } elseif (count($ids) > 1 && count($exprs) === 1) {
+                // Multi-retorno: var x, y int32 = funcMultiReturn()
+                $vals = $this->evalExprMulti($exprs[0]);
+                foreach ($ids as $j => $n) {
+                    $this->env->define($n, $type, $vals[$j] ?? $this->zeroValueFromCtx($ctx->type_()), false, $line, $col);
+                }
+                break; // ya procesamos todos
             } else {
-                $this->env->define($name, $type, $this->zeroValue($type), false, $line, $col);
+                $this->env->define($name, $type, $this->zeroValueFromCtx($ctx->type_()), false, $line, $col);
             }
         }
     }
@@ -301,7 +320,12 @@ class GolampiInterpreter
         $col   = $ctx->start->getCharPositionInLine() + 1;
 
         // Primero evaluar todos para evitar orden de evaluación problemático
-        $vals = array_map(fn($e) => $this->evalExpr($e), $exprs);
+        // Si hay un solo expr en la derecha y múltiples ids, intentar multi-retorno
+        if (count($ids) > 1 && count($exprs) === 1) {
+            $vals = $this->evalExprMulti($exprs[0]);
+        } else {
+            $vals = array_map(fn($e) => $this->evalExpr($e), $exprs);
+        }
 
         foreach ($ids as $i => $name) {
             $val  = $vals[$i] ?? null;
@@ -467,7 +491,7 @@ class GolampiInterpreter
             try {
                 while (true) {
                     try {
-                        $this->execBlock($forStmt->block());
+                        $this->execBlock($forStmt->block(), true);  // scope nuevo por iteración
                     } catch (BreakSignal) {
                         break;
                     } catch (ContinueSignal) {
@@ -483,7 +507,7 @@ class GolampiInterpreter
             try {
                 while (!$broken && (bool) $this->evalExpr($forStmt->expr())) {
                     try {
-                        $this->execBlock($forStmt->block());
+                        $this->execBlock($forStmt->block(), true);  // scope nuevo por iteración
                     } catch (BreakSignal) {
                         $broken = true;
                     } catch (ContinueSignal) {
@@ -507,7 +531,8 @@ class GolampiInterpreter
                 }
 
                 // Condition + body + post
-                while (true) {
+                $broken = false;
+                while (!$broken) {
                     // Condición (puede ser vacía → true)
                     if ($clause->expr() !== null) {
                         if (!(bool) $this->evalExpr($clause->expr())) {
@@ -516,8 +541,9 @@ class GolampiInterpreter
                     }
 
                     try {
-                        $this->execBlock($forStmt->block());
+                        $this->execBlock($forStmt->block(), true);  // scope nuevo por iteración
                     } catch (BreakSignal) {
+                        $broken = true;
                         break;
                     } catch (ContinueSignal) {
                         // Post
@@ -623,16 +649,16 @@ class GolampiInterpreter
      */
     private function evalExprMulti($expr): array
     {
-        // ── Booleanos ──────────────────────────────────────────
+        // ── Booleanos con cortocircuito (obligatorio según spec) ────────────
         if ($expr instanceof OrExprContext) {
-            $left  = (bool) $this->evalExpr($expr->expr(0));
-            $right = (bool) $this->evalExpr($expr->expr(1));
-            return [$left || $right];
+            // Cortocircuito: si el izquierdo es true, el derecho NO se evalúa
+            if ((bool) $this->evalExpr($expr->expr(0))) return [true];
+            return [(bool) $this->evalExpr($expr->expr(1))];
         }
         if ($expr instanceof AndExprContext) {
-            $left  = (bool) $this->evalExpr($expr->expr(0));
-            $right = (bool) $this->evalExpr($expr->expr(1));
-            return [$left && $right];
+            // Cortocircuito: si el izquierdo es false, el derecho NO se evalúa
+            if (!(bool) $this->evalExpr($expr->expr(0))) return [false];
+            return [(bool) $this->evalExpr($expr->expr(1))];
         }
 
         // ── Relacional ────────────────────────────────────────
@@ -675,8 +701,12 @@ class GolampiInterpreter
             $col   = $expr->start->getCharPositionInLine() + 1;
             return [match ($op) {
                 '*'  => $left * $right,
-                '/'  => $right == 0 ? throw new SemanticError("División por cero", $line, $col) : $left / $right,
-                '%'  => $right == 0 ? throw new SemanticError("Módulo por cero", $line, $col) : $left % $right,
+                '/'  => $right == 0
+                    ? throw new SemanticError("División por cero", $line, $col)
+                    : (is_int($left) && is_int($right) ? intdiv($left, $right) : $left / $right),
+                '%'  => $right == 0
+                    ? throw new SemanticError("Módulo por cero", $line, $col)
+                    : (int) $left % (int) $right,
                 default => 0,
             }];
         }
@@ -896,10 +926,16 @@ class GolampiInterpreter
             case 'Printf':
                 if (count($args) > 0) {
                     $fmt  = (string) array_shift($args);
-                    $text = $this->sprintf($fmt, $args);
+                    $text = $this->goSprintf($fmt, $args);
                     $this->output .= $text;
                 }
                 return [null];
+            case 'Sprintf':
+                if (count($args) > 0) {
+                    $fmt = (string) array_shift($args);
+                    return [$this->goSprintf($fmt, $args)];
+                }
+                return [''];
             default:
                 throw new SemanticError("Método 'fmt.{$method}' no reconocido", $line, $col);
         }
@@ -909,7 +945,11 @@ class GolampiInterpreter
 
     private function isBuiltin(string $name): bool
     {
-        return in_array($name, ['len', 'now', 'substr', 'typeof', 'toInt', 'toFloat', 'toString']);
+        return in_array($name, [
+            'len', 'now', 'substr',
+            'typeof', 'typeOf',       // spec usa typeOf (con capítulas mixtas)
+            'toInt', 'toFloat', 'toString',
+        ]);
     }
 
     private function callBuiltin(string $name, array $args, int $line, int $col): mixed
@@ -926,8 +966,8 @@ class GolampiInterpreter
                 throw new SemanticError("len() requiere string o arreglo", $line, $col);
 
             case 'now':
-                // Devuelve timestamp Unix como int32
-                return time();
+                // Devuelve la fecha y hora actual en formato YYYY-MM-DD HH:MM:SS
+                return date('Y-m-d H:i:s');
 
             case 'substr':
                 // substr(cadena, inicio, longitud)
@@ -937,6 +977,7 @@ class GolampiInterpreter
                 return $lenArg !== null ? mb_substr($str, $start, $lenArg) : mb_substr($str, $start);
 
             case 'typeof':
+            case 'typeOf':
                 return $this->inferType($args[0] ?? null);
 
             case 'toInt':
@@ -1009,14 +1050,36 @@ class GolampiInterpreter
         };
     }
 
+    /**
+     * Calcula el valor cero desde el contexto de tipo ANTLR.
+     * Para arreglos con tamaño conocido crea el arreglo de ceros.
+     */
+    private function zeroValueFromCtx($typeCtx): mixed
+    {
+        if ($typeCtx instanceof TypeArrayContext) {
+            $size  = $typeCtx->expr() !== null ? (int) $this->evalExpr($typeCtx->expr()) : 0;
+            $inner = $typeCtx->type_();
+            $zero  = $this->zeroValueFromCtx($inner);
+            return array_fill(0, max(0, $size), $zero);
+        }
+        if ($typeCtx instanceof TypePrimitiveContext) {
+            return $this->zeroValue($this->resolveTypeName($typeCtx));
+        }
+        if ($typeCtx instanceof TypePointerContext) {
+            return null;
+        }
+        return null;
+    }
+
     private function inferType(mixed $value): string
     {
-        if (is_int($value))   return 'int32';
-        if (is_float($value)) return 'float32';
-        if (is_bool($value))  return 'bool';
+        // Nota: PHP no distingue bool de int en is_int, chequear bool primero
+        if (is_bool($value))   return 'bool';
+        if (is_int($value))    return 'int32';
+        if (is_float($value))  return 'float32';
         if (is_string($value)) return 'string';
-        if (is_null($value))  return 'nil';
-        if (is_array($value)) return '[]auto';
+        if (is_null($value))   return 'nil';
+        if (is_array($value))  return '[]auto';
         return 'unknown';
     }
 
@@ -1024,9 +1087,17 @@ class GolampiInterpreter
 
     private function valueToString(mixed $value): string
     {
-        if (is_bool($value))   return $value ? 'true' : 'false';
-        if (is_null($value))   return '<nil>';
-        if (is_array($value))  return $this->arrayToString($value);
+        if (is_bool($value))  return $value ? 'true' : 'false';
+        if (is_null($value))  return '<nil>';
+        if (is_array($value)) return $this->arrayToString($value);
+        // Para float: si el valor es entero, mostrar sin decimales (ej. 30 no 30.0)
+        if (is_float($value)) {
+            if ($value == floor($value) && !is_infinite($value)) {
+                return number_format($value, 0, '.', '');
+            }
+            // Eliminar ceros finales innecesarios
+            return rtrim(rtrim(number_format($value, 10, '.', ''), '0'), '.');
+        }
         return (string) $value;
     }
 
@@ -1036,17 +1107,21 @@ class GolampiInterpreter
         return '[' . implode(' ', $parts) . ']';
     }
 
-    /** Implementación básica de sprintf estilo Go (%d, %f, %s, %v, %t) */
-    private function sprintf(string $fmt, array $args): string
+    /** Implementación de sprintf estilo Go (%d, %f, %s, %v, %t, %c) */
+    private function goSprintf(string $fmt, array $args): string
     {
         $idx = 0;
-        return preg_replace_callback('/%([dfsvt]|\.?\d*[fg])/', function ($m) use (&$args, &$idx) {
+        return preg_replace_callback('/%([+\-]?\d*\.?\d*)([dcfsvtb])/', function ($m) use (&$args, &$idx) {
             $arg = $args[$idx++] ?? '';
-            return match ($m[1]) {
-                'd'     => (string)(int)$arg,
-                'f'     => number_format((float)$arg, 6, '.', ''),
-                's', 'v'=> $this->valueToString($arg),
-                't'     => $arg ? 'true' : 'false',
+            return match ($m[2]) {
+                'd'  => (string)(int)$arg,
+                'f'  => number_format((float)$arg, 6, '.', ''),
+                'e'  => sprintf('%e', (float)$arg),
+                'b'  => decbin((int)$arg),
+                'c'  => mb_chr((int)$arg) ?: '',
+                's'  => (string)$arg,
+                'v'  => $this->valueToString($arg),
+                't'  => $arg ? 'true' : 'false',
                 default => $this->valueToString($arg),
             };
         }, $fmt);

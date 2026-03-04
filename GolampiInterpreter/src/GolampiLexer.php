@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Generated from Golampi.g4 by ANTLR 4.13.2
+ * Generated from Golampi.g4 by ANTLR 4.13.1
  */
 
 namespace {
@@ -342,7 +342,7 @@ namespace {
 				return;
 			}
 
-			RuntimeMetaData::checkVersion('4.13.2', RuntimeMetaData::VERSION);
+			RuntimeMetaData::checkVersion('4.13.1', RuntimeMetaData::VERSION);
 
 			$atn = (new ATNDeserializer())->deserialize(self::SERIALIZED_ATN);
 
