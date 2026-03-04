@@ -1,10 +1,4 @@
 /**
- * Golampi.g4  —  Gramática formal del lenguaje Golampi
- *
- * Organización de Lenguajes y Compiladores 2
- * Universidad San Carlos de Guatemala
- *
- * Basada en la especificación formal del Proyecto 1.
  * Target: ANTLR4 (PHP runtime / cualquier runtime)
  *
  * Características del lenguaje:
