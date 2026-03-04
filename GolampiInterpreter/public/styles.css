@@ -308,6 +308,8 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  height: 100%;
+  min-height: 0;
   border-right: 1px solid var(--border);
 }
 .panel:last-child {
@@ -338,6 +340,7 @@ body {
 
 .panel-body {
   flex: 1;
+  min-height: 0;
   overflow: hidden;
   background: var(--bg-panel);
 }
@@ -347,10 +350,14 @@ body {
 =================== */
 .editor-body {
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 .editor-body .CodeMirror {
   height: 100%;
+  flex: 1;
+  min-height: 0;
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.6;

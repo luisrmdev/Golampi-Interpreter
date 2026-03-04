@@ -10,6 +10,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
+// ─── Autoloaders ──────────────────────────────────────────────────────────────
+require_once __DIR__ . '/../vendor/autoload.php';
+
+// ANTLR4 generated files (global namespace)
+require_once __DIR__ . '/../src/GolampiLexer.php';
+require_once __DIR__ . '/../src/GolampiParser.php';
+require_once __DIR__ . '/../src/GolampiListener.php';
+require_once __DIR__ . '/../src/GolampiBaseListener.php';
+
+// Interpreter files
+require_once __DIR__ . '/../src/Interpreter/Signals.php';
+require_once __DIR__ . '/../src/Interpreter/Environment.php';
+require_once __DIR__ . '/../src/Interpreter/GolampiErrorListener.php';
+require_once __DIR__ . '/../src/Interpreter/GolampiInterpreter.php';
+
+use Antlr\Antlr4\Runtime\InputStream;
+use Antlr\Antlr4\Runtime\CommonTokenStream;
+
+// ─── Obtener código fuente ────────────────────────────────────────────────────
 $inputData = file_get_contents('php://input');
 $request   = json_decode($inputData, true);
 
@@ -27,15 +46,60 @@ if ($codigoGolampi === null) {
     exit;
 }
 
-// TODO: Aquí se invocará el intérprete Golampi generado con ANTLRv4
-// Por ahora retorna una respuesta de prueba con la estructura correcta.
-$resultado = "// Intérprete Golampi en construcción.\n";
-$resultado .= "// Código recibido (" . mb_strlen($codigoGolampi) . " caracteres).\n";
-$resultado .= "// Implementa el backend ANTLRv4 en PHP para procesar:\n\n";
-$resultado .= $codigoGolampi;
+// ─── Pipeline ANTLR4 ─────────────────────────────────────────────────────────
+try {
+    // 1. Lexer
+    $inputStream = InputStream::fromString($codigoGolampi);
+    $lexer       = new GolampiLexer($inputStream);
+    $lexer->removeErrorListeners();
+    $lexErrorListener = new GolampiErrorListener('lex');
+    $lexer->addErrorListener($lexErrorListener);
 
-echo json_encode([
-    'salida'  => $resultado,
-    'errores' => [],   // array de {tipo, descripcion, linea, columna}
-    'tabla'   => [],   // array de {identificador, tipo, valor, ambito, linea, columna}
-], JSON_UNESCAPED_UNICODE);
+    // 2. Token stream + Parser
+    $tokenStream = new CommonTokenStream($lexer);
+    $parser      = new GolampiParser($tokenStream);
+    $parser->removeErrorListeners();
+    $synErrorListener = new GolampiErrorListener('syntax');
+    $parser->addErrorListener($synErrorListener);
+
+    // 3. Parse
+    $tree = $parser->program();
+
+    // Recopilar errores léxicos y sintácticos
+    $parseErrors = array_merge(
+        $lexErrorListener->getErrors(),
+        $synErrorListener->getErrors()
+    );
+
+    // Si hay errores de análisis, no ejecutar el intérprete
+    if (!empty($parseErrors)) {
+        echo json_encode([
+            'salida'  => '',
+            'errores' => $parseErrors,
+            'tabla'   => [],
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    // 4. Interpretar
+    $interpreter = new GolampiInterpreter();
+    $resultado   = $interpreter->run($tree, []);
+
+    echo json_encode([
+        'salida'  => $resultado['salida'],
+        'errores' => $resultado['errores'],
+        'tabla'   => $resultado['tabla'],
+    ], JSON_UNESCAPED_UNICODE);
+
+} catch (\Throwable $e) {
+    echo json_encode([
+        'salida'  => '',
+        'errores' => [[
+            'tipo'        => 'Interno',
+            'descripcion' => $e->getMessage(),
+            'linea'       => 0,
+            'columna'     => 0,
+        ]],
+        'tabla'   => [],
+    ], JSON_UNESCAPED_UNICODE);
+}

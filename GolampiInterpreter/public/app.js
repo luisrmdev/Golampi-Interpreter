@@ -42,8 +42,45 @@ editor.on("cursorActivity", () => {
   cursorPos.textContent = `Ln ${line + 1}, Col ${ch + 1}`;
 });
 
-// Force resize on load (fixes CodeMirror height 0 bug)
-window.addEventListener("load", () => editor.refresh());
+// Force correct size after DOM is ready (fixes CodeMirror height 0 bug)
+editor.setSize("100%", "100%");
+window.addEventListener("load", () => {
+  editor.setSize("100%", "100%");
+  editor.refresh();
+});
+window.addEventListener("resize", () => editor.refresh());
+
+// ─── Demo code ────────────────────────────────
+const DEMO_CODE = `// Golampi Interpreter — Ejemplo básico
+// Organización de Lenguajes y Compiladores 2
+
+func suma(a int32, b int32) int32 {
+    return a + b
+}
+
+func main() {
+    var x int32 = 10
+    var y int32 = 20
+
+    fmt.Println("Hola Mundo!")
+
+    var resultado int32 = suma(x, y)
+    fmt.Println("Resultado:", resultado)
+
+    if resultado > 25 {
+        fmt.Println("El resultado es mayor que 25")
+    } else {
+        fmt.Println("El resultado es menor o igual a 25")
+    }
+
+    for i := 0; i < 3; i++ {
+        fmt.Println("Iteración:", i)
+    }
+}
+`;
+
+editor.setValue(DEMO_CODE);
+editor.setCursor({ line: 0, ch: 0 });
 
 // ─── Utility helpers ─────────────────────────
 

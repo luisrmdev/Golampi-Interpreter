@@ -1,2 +1,18 @@
-.pdf
-.jpg
+*.pdf
+*.jpg
+*.jpeg
+*.png
+
+# ANTLR4 generated
+*.tokens
+*.interp
+*.java
+*.class
+.antlr/
+
+# PHP
+vendor/
+
+# OS
+.DS_Store
+Thumbs.db
