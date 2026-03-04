@@ -291,12 +291,23 @@ body {
 }
 
 /* ===================
+   MAIN AREA (workspace + console together)
+=================== */
+.main-area {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--header-h) - var(--toolbar-h));
+  overflow: hidden;
+}
+
+/* ===================
    WORKSPACE (Editor + Reports)
 =================== */
 .workspace {
-  display: grid;
-  grid-template-columns: 1fr 300px;
-  height: var(--workspace-h);
+  display: flex;
+  flex-direction: row;
+  flex: 1 1 0;
+  min-height: 0;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
 }
@@ -391,8 +402,15 @@ body {
 /* ===================
    REPORTS PANEL
 =================== */
+.editor-panel {
+  flex: 1 1 0;
+  min-width: 200px;
+}
+
 .reports-panel {
-  min-width: 260px;
+  width: 300px;
+  flex-shrink: 0;
+  min-width: 200px;
 }
 
 .reports-body {
@@ -552,14 +570,46 @@ body {
 }
 
 /* ===================
+   RESIZE HANDLES
+=================== */
+.resize-v {
+  width: 5px;
+  flex-shrink: 0;
+  cursor: col-resize;
+  background: var(--border-light);
+  transition: background 0.15s;
+  position: relative;
+  z-index: 10;
+}
+.resize-v:hover,
+.resize-v.dragging {
+  background: var(--accent);
+}
+
+.resize-h {
+  height: 5px;
+  flex-shrink: 0;
+  cursor: row-resize;
+  background: var(--border-light);
+  transition: background 0.15s;
+  position: relative;
+  z-index: 10;
+}
+.resize-h:hover,
+.resize-h.dragging {
+  background: var(--accent);
+}
+
+/* ===================
    CONSOLE
 =================== */
 .console-section {
-  height: var(--console-h);
+  height: 200px;
+  min-height: 50px;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   background: #0d1117;
-  flex-shrink: 0;
 }
 
 .console-header {
@@ -601,11 +651,20 @@ body {
 =================== */
 @media (max-width: 768px) {
   .workspace {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr auto;
+    flex-direction: column;
+  }
+  .editor-panel {
+    flex: 1 1 0;
+    min-width: 0;
   }
   .reports-panel {
+    width: 100%;
     max-height: 200px;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .resize-v {
+    display: none;
   }
   .header-title {
     font-size: 12px;
@@ -622,4 +681,246 @@ body {
 }
 .cm-s-dracula .CodeMirror-cursor {
   border-left: 2px solid var(--accent) !important;
+}
+
+/* ─────────────────────────────────────────────
+   AST Tree Viewer
+   ───────────────────────────────────────────── */
+
+.ast-container {
+  overflow: auto;
+  width: 100%;
+  height: 100%;
+  padding: 4px 0;
+}
+
+.ast-toolbar {
+  display: flex;
+  gap: 6px;
+  padding: 6px 10px 4px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.btn-xs {
+  padding: 2px 8px;
+  font-size: 10px;
+  height: auto;
+  min-width: 0;
+}
+
+.ast-tree {
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* Internal node (details/summary) */
+.ast-node {
+  margin-left: 16px;
+  position: relative;
+}
+
+.ast-node > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
+  user-select: none;
+}
+.ast-node > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ast-node > summary::before {
+  content: "▶";
+  font-size: 8px;
+  color: var(--text-muted);
+  transition: transform 0.15s;
+  width: 10px;
+  flex-shrink: 0;
+}
+.ast-node[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.ast-node > summary:hover {
+  background: var(--bg-hover);
+}
+
+/* Children container with connecting line */
+.ast-children {
+  border-left: 1px solid var(--border-light);
+  margin-left: 4px;
+  padding-left: 4px;
+}
+
+/* Leaf node */
+.ast-leaf {
+  margin-left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 4px;
+  color: var(--text-secondary);
+}
+.ast-leaf::before {
+  content: "◦";
+  font-size: 8px;
+  color: var(--text-muted);
+  width: 10px;
+  flex-shrink: 0;
+}
+
+/* Label (operator / literal value / name) */
+.ast-label {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ── Type badges ── */
+.ast-type {
+  display: inline-block;
+  padding: 0px 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--font-ui);
+  letter-spacing: 0.2px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+/* Program */
+.ast-type-program {
+  background: #1f3a5f;
+  color: var(--accent);
+  border-color: var(--accent-dim);
+}
+/* Declarations */
+.ast-type-funcdecl {
+  background: #2d1f5e;
+  color: var(--purple);
+  border-color: #3d2d7e;
+}
+.ast-type-vardecl {
+  background: #1a3a28;
+  color: var(--green);
+  border-color: #1f5c38;
+}
+.ast-type-constdecl {
+  background: #1a3a28;
+  color: var(--green);
+  border-color: #1f5c38;
+}
+.ast-type-shortvardecl {
+  background: #1a3a28;
+  color: #54d464;
+  border-color: #1f5c38;
+}
+/* Control flow */
+.ast-type-if {
+  background: #3d2e00;
+  color: var(--yellow);
+  border-color: #5c4500;
+}
+.ast-type-forclassic,
+.ast-type-forwhile,
+.ast-type-forinfinite {
+  background: #3d2000;
+  color: var(--orange);
+  border-color: #5c3300;
+}
+.ast-type-switch {
+  background: #3d1d1d;
+  color: var(--red);
+  border-color: #5c2c2c;
+}
+.ast-type-case {
+  background: #2a1a1a;
+  color: #ff8080;
+  border-color: #4d2929;
+}
+.ast-type-default {
+  background: #2a1a2a;
+  color: var(--purple);
+  border-color: #3d2a3d;
+}
+/* Expressions */
+.ast-type-binaryexpr {
+  background: #162030;
+  color: #79b8ff;
+  border-color: #203040;
+}
+.ast-type-unaryexpr {
+  background: #162030;
+  color: #79b8ff;
+  border-color: #203040;
+}
+.ast-type-call {
+  background: #1f2a3a;
+  color: #58a6ff;
+  border-color: #2a3a4a;
+}
+.ast-type-methodcall {
+  background: #1f2a3a;
+  color: #58a6ff;
+  border-color: #2a3a4a;
+}
+.ast-type-index {
+  background: #1f2028;
+  color: #cba6ff;
+  border-color: #2a2a3a;
+}
+/* Literals */
+.ast-type-intlit {
+  color: #f2cc60;
+}
+.ast-type-floatlit {
+  color: #f2cc60;
+}
+.ast-type-stringlit {
+  color: #a5d6ff;
+}
+.ast-type-boollit {
+  color: var(--green);
+}
+.ast-type-runelit {
+  color: var(--orange);
+}
+.ast-type-nillit {
+  color: var(--text-muted);
+}
+.ast-type-arraylit {
+  color: var(--purple);
+}
+/* Statements */
+.ast-type-return {
+  color: var(--red);
+}
+.ast-type-break,
+.ast-type-continue {
+  color: var(--yellow);
+}
+.ast-type-assign {
+  color: var(--text-primary);
+}
+.ast-type-augassign {
+  color: var(--text-primary);
+}
+.ast-type-incdec {
+  color: var(--text-primary);
+}
+/* Identifiers */
+.ast-type-ident {
+  color: var(--accent-hover);
 }

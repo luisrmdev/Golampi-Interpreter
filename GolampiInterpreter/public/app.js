@@ -6,6 +6,7 @@
 let lastResult = "";
 let lastErrors = [];
 let lastSymbols = [];
+let lastAst = null;
 let currentFile = "sin_titulo.golampi";
 
 // ─── DOM refs ────────────────────────────────
@@ -229,6 +230,11 @@ function procesarRespuesta(datos) {
   lastSymbols = tabla;
   renderTablaSimbolos(tabla);
 
+  // AST
+  const ast = datos.ast ?? null;
+  lastAst = ast;
+  renderAST(ast);
+
   // Status
   if (errores.length > 0) {
     setStatus("error", `${errores.length} error(es)`);
@@ -248,6 +254,64 @@ function activateTab(id) {
     .forEach((c) => c.classList.remove("active"));
   document.querySelector(`[data-tab="${id}"]`).classList.add("active");
   document.getElementById(`tab-${id}`).classList.add("active");
+}
+
+// ─── Render AST tree ─────────────────────────
+
+function renderAST(ast) {
+  const container = document.getElementById("ast_container");
+  if (!ast) {
+    container.innerHTML = `<p class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="36" height="36">
+        <line x1="12" y1="2" x2="12" y2="6"></line>
+        <line x1="12" y1="6" x2="4" y2="14"></line>
+        <line x1="12" y1="6" x2="20" y2="14"></line>
+        <circle cx="12" cy="2" r="2"></circle>
+        <circle cx="4" cy="14" r="2"></circle>
+        <circle cx="20" cy="14" r="2"></circle>
+      </svg>
+      AST vacío<br><small>Ejecuta el código para ver el árbol sintáctico.</small>
+    </p>`;
+    return;
+  }
+
+  const toolbar = `<div class="ast-toolbar">
+    <button class="btn btn-tool btn-xs" onclick="astExpandAll()">Expandir todo</button>
+    <button class="btn btn-tool btn-xs" onclick="astCollapseAll()">Colapsar todo</button>
+  </div>`;
+
+  container.innerHTML =
+    toolbar + `<div class="ast-tree">${buildASTHtml(ast)}</div>`;
+}
+
+function buildASTHtml(node) {
+  if (!node || typeof node !== "object") return "";
+  const type = node.type || "?";
+  const label = node.label
+    ? `<span class="ast-label">${escHtml(node.label)}</span>`
+    : "";
+  const cls = `ast-type ast-type-${type.toLowerCase().replace(/[^a-z]/g, "-")}`;
+
+  if (!node.children || node.children.length === 0) {
+    return `<div class="ast-leaf"><span class="${cls}">${escHtml(type)}</span>${label}</div>`;
+  }
+
+  const childrenHtml = node.children.map(buildASTHtml).join("");
+  return `<details open class="ast-node">
+    <summary><span class="${cls}">${escHtml(type)}</span>${label}</summary>
+    <div class="ast-children">${childrenHtml}</div>
+  </details>`;
+}
+
+function astExpandAll() {
+  document
+    .querySelectorAll("#ast_container details")
+    .forEach((d) => (d.open = true));
+}
+function astCollapseAll() {
+  document.querySelectorAll("#ast_container details").forEach((d) => {
+    if (d.querySelector("details")) d.open = false;
+  });
 }
 
 // ─── Render error table ───────────────────────
@@ -357,9 +421,11 @@ function resetReportes() {
   lastResult = "";
   lastErrors = [];
   lastSymbols = [];
+  lastAst = null;
   errorBadge.style.display = "none";
   renderTablaErrores([]);
   renderTablaSimbolos([]);
+  renderAST(null);
 }
 
 // ─── Download buttons ─────────────────────────
@@ -409,9 +475,11 @@ document.getElementById("btn_descargar_tabla").addEventListener("click", () => {
 });
 
 document.getElementById("btn_descargar_ast").addEventListener("click", () => {
-  alert(
-    "El AST se generará una vez el analizador sintáctico esté implementado.",
-  );
+  if (!lastAst) {
+    alert("No hay AST para descargar. Ejecuta el código primero.");
+    return;
+  }
+  descargar("ast.json", JSON.stringify(lastAst, null, 2), "application/json");
 });
 
 // ─── HTML escaping ────────────────────────────
@@ -422,3 +490,80 @@ function escHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+
+// ─── Resize handles ───────────────────────────
+
+(function initResize() {
+  // ── Vertical: drag between editor and reports panels ──
+  const resizeV = document.getElementById("resize-v");
+  const editorPanel = document.querySelector(".editor-panel");
+  const reportsPanel = document.querySelector(".reports-panel");
+
+  resizeV.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startEditorW = editorPanel.getBoundingClientRect().width;
+    const startReportsW = reportsPanel.getBoundingClientRect().width;
+
+    resizeV.classList.add("dragging");
+    document.body.style.cursor = "col-resize";
+    document.body.style.userSelect = "none";
+
+    function onMove(e) {
+      const dx = e.clientX - startX;
+      const newEditor = Math.max(200, startEditorW + dx);
+      const newReports = Math.max(180, startReportsW - dx);
+      editorPanel.style.flex = `0 0 ${newEditor}px`;
+      reportsPanel.style.width = `${newReports}px`;
+    }
+
+    function onUp() {
+      resizeV.classList.remove("dragging");
+      document.body.style.cursor = "";
+      document.body.style.userSelect = "";
+      document.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseup", onUp);
+      editor.refresh();
+    }
+
+    document.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseup", onUp);
+  });
+
+  // ── Horizontal: drag between workspace and console ──
+  const resizeH = document.getElementById("resize-h");
+  const workspace = document.querySelector(".workspace");
+  const consoleSect = document.querySelector(".console-section");
+
+  resizeH.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+    const startY = e.clientY;
+    const startWorkspaceH = workspace.getBoundingClientRect().height;
+    const startConsoleH = consoleSect.getBoundingClientRect().height;
+
+    resizeH.classList.add("dragging");
+    document.body.style.cursor = "row-resize";
+    document.body.style.userSelect = "none";
+
+    function onMove(e) {
+      const dy = e.clientY - startY;
+      const newWorkH = Math.max(80, startWorkspaceH + dy);
+      const newConsoleH = Math.max(50, startConsoleH - dy);
+      workspace.style.flex = `0 0 ${newWorkH}px`;
+      consoleSect.style.height = `${newConsoleH}px`;
+      consoleSect.style.flexShrink = "0";
+    }
+
+    function onUp() {
+      resizeH.classList.remove("dragging");
+      document.body.style.cursor = "";
+      document.body.style.userSelect = "";
+      document.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseup", onUp);
+      editor.refresh();
+    }
+
+    document.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseup", onUp);
+  });
+})();

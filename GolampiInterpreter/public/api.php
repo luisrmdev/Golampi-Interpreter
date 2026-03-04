@@ -23,6 +23,7 @@ require_once __DIR__ . '/../src/GolampiBaseListener.php';
 require_once __DIR__ . '/../src/Interpreter/Signals.php';
 require_once __DIR__ . '/../src/Interpreter/Environment.php';
 require_once __DIR__ . '/../src/Interpreter/GolampiErrorListener.php';
+require_once __DIR__ . '/../src/Interpreter/GolampiASTBuilder.php';
 require_once __DIR__ . '/../src/Interpreter/GolampiInterpreter.php';
 
 use Antlr\Antlr4\Runtime\InputStream;
@@ -77,11 +78,16 @@ try {
             'salida'  => '',
             'errores' => $parseErrors,
             'tabla'   => [],
+            'ast'     => null,
         ], JSON_UNESCAPED_UNICODE);
         exit;
     }
 
-    // 4. Interpretar
+    // 4. Construir AST
+    $astBuilder = new GolampiASTBuilder();
+    $ast        = $astBuilder->build($tree);
+
+    // 5. Interpretar
     $interpreter = new GolampiInterpreter();
     $resultado   = $interpreter->run($tree, []);
 
@@ -89,7 +95,8 @@ try {
         'salida'  => $resultado['salida'],
         'errores' => $resultado['errores'],
         'tabla'   => $resultado['tabla'],
-    ], JSON_UNESCAPED_UNICODE);
+        'ast'     => $ast,
+    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
 
 } catch (\Throwable $e) {
     echo json_encode([
