@@ -485,8 +485,13 @@ class GolampiInterpreter
 
     private function execIf(IfStmtContext $ctx): void
     {
-        $cond = (bool) $this->evalExpr($ctx->expr());
-        if ($cond) {
+        $condVal = $this->evalExpr($ctx->expr());
+        if ($condVal === null) {
+            $line = $ctx->start->getLine();
+            $col  = $ctx->start->getCharPositionInLine() + 1;
+            throw new SemanticError("La condición del if no puede ser nil", $line, $col);
+        }
+        if ((bool) $condVal) {
             $this->execBlock($ctx->block(0), true);
         } else {
             // else if
@@ -520,7 +525,14 @@ class GolampiInterpreter
             $this->env->pushScope('for');
             $broken = false;
             try {
-                while (!$broken && (bool) $this->evalExpr($forStmt->expr())) {
+                while (!$broken) {
+                    $condVal = $this->evalExpr($forStmt->expr());
+                    if ($condVal === null) {
+                        $line = $forStmt->start->getLine();
+                        $col  = $forStmt->start->getCharPositionInLine() + 1;
+                        throw new SemanticError("La condición del for no puede ser nil", $line, $col);
+                    }
+                    if (!(bool) $condVal) break;
                     try {
                         $this->execBlock($forStmt->block(), true);  // scope nuevo por iteración
                     } catch (BreakSignal) {
@@ -550,9 +562,13 @@ class GolampiInterpreter
                 while (!$broken) {
                     // Condición (puede ser vacía → true)
                     if ($clause->expr() !== null) {
-                        if (!(bool) $this->evalExpr($clause->expr())) {
-                            break;
+                        $condVal = $this->evalExpr($clause->expr());
+                        if ($condVal === null) {
+                            $line = $forStmt->start->getLine();
+                            $col  = $forStmt->start->getCharPositionInLine() + 1;
+                            throw new SemanticError("La condición del for no puede ser nil", $line, $col);
                         }
+                        if (!(bool) $condVal) break;
                     }
 
                     try {
@@ -582,50 +598,52 @@ class GolampiInterpreter
 
     private function execSwitch(SwitchStmtContext $ctx): void
     {
-        $control = $ctx->expr() !== null ? $this->evalExpr($ctx->expr()) : null;
-        $matched = false;
+        $control        = $ctx->expr() !== null ? $this->evalExpr($ctx->expr()) : null;
+        $matched        = false;
+        $defaultClause  = null;   // guardamos el default para el final
 
         foreach ($ctx->caseClause() as $clause) {
-            if ($matched) {
-                break;
+            if ($clause instanceof SwitchDefaultContext) {
+                $defaultClause = $clause;   // no lo ejecutamos aún
+                continue;
             }
-            if ($clause instanceof SwitchCaseContext) {
-                if ($control === null) {
-                    // switch { case expr: ... }  — evaluar la expr como booleano
-                    foreach ($clause->exprList()->expr() as $e) {
-                        if ((bool) $this->evalExpr($e)) {
-                            $matched = true;
-                            break;
-                        }
-                    }
-                } else {
-                    foreach ($clause->exprList()->expr() as $e) {
-                        if ($control === $this->evalExpr($e)) {
-                            $matched = true;
-                            break;
-                        }
+            // SwitchCaseContext
+            if ($control === null) {
+                // switch { case expr: ... }  — evaluar la expr como booleano
+                foreach ($clause->exprList()->expr() as $e) {
+                    if ((bool) $this->evalExpr($e)) {
+                        $matched = true;
+                        break;
                     }
                 }
-                if ($matched) {
-                    try {
-                        foreach ($clause->stmt() as $s) {
-                            $this->execStmt($s);
-                        }
-                    } catch (BreakSignal) {
-                        // salida explícita del switch
+            } else {
+                foreach ($clause->exprList()->expr() as $e) {
+                    if ($control === $this->evalExpr($e)) {
+                        $matched = true;
+                        break;
                     }
                 }
-            } elseif ($clause instanceof SwitchDefaultContext) {
-                if (!$matched) {
-                    try {
-                        foreach ($clause->stmt() as $s) {
-                            $this->execStmt($s);
-                        }
-                    } catch (BreakSignal) {
-                        // salida
+            }
+            if ($matched) {
+                try {
+                    foreach ($clause->stmt() as $s) {
+                        $this->execStmt($s);
                     }
-                    $matched = true;
+                } catch (BreakSignal) {
+                    // salida explícita del switch
                 }
+                return;   // ya encontramos la rama, salimos
+            }
+        }
+
+        // Ningún case coincidió → ejecutar default (sin importar su posición en el fuente)
+        if ($defaultClause !== null) {
+            try {
+                foreach ($defaultClause->stmt() as $s) {
+                    $this->execStmt($s);
+                }
+            } catch (BreakSignal) {
+                // salida
             }
         }
     }
@@ -666,14 +684,34 @@ class GolampiInterpreter
     {
         // ── Booleanos con cortocircuito (obligatorio según spec) ────────────
         if ($expr instanceof OrExprContext) {
+            $line = $expr->start->getLine();
+            $col  = $expr->start->getCharPositionInLine() + 1;
+            $left = $this->evalExpr($expr->expr(0));
+            if ($left === null) {
+                throw new SemanticError("Operador '||' no aplicable a nil", $line, $col);
+            }
             // Cortocircuito: si el izquierdo es true, el derecho NO se evalúa
-            if ((bool) $this->evalExpr($expr->expr(0))) return [true];
-            return [(bool) $this->evalExpr($expr->expr(1))];
+            if ((bool) $left) return [true];
+            $right = $this->evalExpr($expr->expr(1));
+            if ($right === null) {
+                throw new SemanticError("Operador '||' no aplicable a nil", $line, $col);
+            }
+            return [(bool) $right];
         }
         if ($expr instanceof AndExprContext) {
+            $line = $expr->start->getLine();
+            $col  = $expr->start->getCharPositionInLine() + 1;
+            $left = $this->evalExpr($expr->expr(0));
+            if ($left === null) {
+                throw new SemanticError("Operador '&&' no aplicable a nil", $line, $col);
+            }
             // Cortocircuito: si el izquierdo es false, el derecho NO se evalúa
-            if (!(bool) $this->evalExpr($expr->expr(0))) return [false];
-            return [(bool) $this->evalExpr($expr->expr(1))];
+            if (!(bool) $left) return [false];
+            $right = $this->evalExpr($expr->expr(1));
+            if ($right === null) {
+                throw new SemanticError("Operador '&&' no aplicable a nil", $line, $col);
+            }
+            return [(bool) $right];
         }
 
         // ── Relacional ────────────────────────────────────────
@@ -681,6 +719,14 @@ class GolampiInterpreter
             $left  = $this->evalExpr($expr->expr(0));
             $right = $this->evalExpr($expr->expr(1));
             $op    = $expr->op->getText();
+            $line  = $expr->start->getLine();
+            $col   = $expr->start->getCharPositionInLine() + 1;
+            if ($left === null || $right === null) {
+                throw new SemanticError("Operador relacional '{$op}' no aplicable a nil", $line, $col);
+            }
+            // Promoción int32 → float32 para comparación numérica
+            if (is_int($left) && is_float($right)) $left  = (float) $left;
+            if (is_float($left) && is_int($right)) $right = (float) $right;
             $result = match ($op) {
                 '=='  => $left === $right,
                 '!='  => $left !== $right,
@@ -698,12 +744,15 @@ class GolampiInterpreter
             $left  = $this->evalExpr($expr->expr(0));
             $right = $this->evalExpr($expr->expr(1));
             $op    = $expr->op->getText();
+            $line  = $expr->start->getLine();
+            $col   = $expr->start->getCharPositionInLine() + 1;
+            if ($left === null || $right === null) {
+                throw new SemanticError("Operador '{$op}' no aplicable a nil", $line, $col);
+            }
             // Concatenación de strings con +
             if (is_string($left) || is_string($right)) {
-                return [$op === '+' ? (string) $left . (string) $right
-                                   : throw new SemanticError("Operador '-' no aplicable a string",
-                                       $expr->start->getLine(),
-                                       $expr->start->getCharPositionInLine() + 1)];
+                if ($op === '+') return [(string) $left . (string) $right];
+                throw new SemanticError("Operador '-' no aplicable a string", $line, $col);
             }
             return [$op === '+' ? $left + $right : $left - $right];
         }
@@ -714,16 +763,25 @@ class GolampiInterpreter
             $op    = $expr->op->getText();
             $line  = $expr->start->getLine();
             $col   = $expr->start->getCharPositionInLine() + 1;
-            return [match ($op) {
-                '*'  => $left * $right,
-                '/'  => $right == 0
-                    ? throw new SemanticError("División por cero", $line, $col)
-                    : (is_int($left) && is_int($right) ? intdiv($left, $right) : $left / $right),
-                '%'  => $right == 0
-                    ? throw new SemanticError("Módulo por cero", $line, $col)
-                    : (int) $left % (int) $right,
-                default => 0,
-            }];
+            if ($left === null || $right === null) {
+                throw new SemanticError("Operador '{$op}' no aplicable a nil", $line, $col);
+            }
+            if ($op === '*') {
+                // string * int32 → repetición de cadena (tabla de tipos del spec)
+                if (is_string($left) && is_int($right))   return [str_repeat($left,  max(0, $right))];
+                if (is_int($left)    && is_string($right)) return [str_repeat($right, max(0, $left))];
+                return [$left * $right];
+            }
+            if ($op === '/') {
+                if ($right == 0) throw new SemanticError("División por cero", $line, $col);
+                return [is_int($left) && is_int($right) ? intdiv($left, $right) : $left / $right];
+            }
+            // % solo válido para int32 (según tabla de tipos del spec)
+            if (!is_int($left) || !is_int($right)) {
+                throw new SemanticError("Operador '%' solo es válido para int32", $line, $col);
+            }
+            if ($right === 0) throw new SemanticError("Módulo por cero", $line, $col);
+            return [$left % $right];
         }
 
         // ── Unarios ───────────────────────────────────────────
