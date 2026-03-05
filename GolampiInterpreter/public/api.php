@@ -128,40 +128,52 @@ try {
     // 3. Parse
     $tree = $parser->program();
 
-    // Recopilar errores léxicos y sintácticos
+    // §3.4.1 — Recopilar errores léxicos y sintácticos ────────────────────────
+    // ANTLR4 ya realizó su propia recuperación y generó el árbol más completo
+    // posible; continuamos hacia la fase semántica sin abortar.
     $parseErrors = array_merge(
         $lexErrorListener->getErrors(),
         $synErrorListener->getErrors()
     );
 
-    // Si hay errores de análisis, no ejecutar el intérprete
-    if (!empty($parseErrors)) {
-        echo json_encode([
-            'salida'  => '',
-            'errores' => $parseErrors,
-            'tabla'   => [],
-            'dot'     => null,
-        ], JSON_UNESCAPED_UNICODE);
-        exit;
+    $dot       = null;
+    $salida    = '';
+    $semErrors = [];
+    $tabla     = [];
+
+    try {
+        // 4. Construir AST
+        $astBuilder = new GolampiASTBuilder();
+        $ast        = $astBuilder->build($tree);
+
+        // 5. Generar DOT e imprimirlo en la terminal del servidor PHP
+        $dot = astToDotString($ast);
+        $sep = str_repeat('=', 60);
+        file_put_contents('php://stderr', "\n{$sep}\n AST — Graphviz DOT\n{$sep}\n{$dot}\n{$sep}\n\n");
+
+        // 6. Interpretar — los SemanticError individuales ya se acumulan dentro
+        //    del intérprete; sólo llegan aquí errores fatales no recuperables.
+        $interpreter = new GolampiInterpreter();
+        $resultado   = $interpreter->run($tree, []);
+        $salida      = $resultado['salida'];
+        $semErrors   = $resultado['errores'];
+        $tabla       = $resultado['tabla'];
+    } catch (\Throwable $e) {
+        // El árbol estaba demasiado dañado para interpretar: se registra como
+        // error interno pero los errores léxicos/sintácticos ya están capturados.
+        $semErrors[] = [
+            'tipo'        => 'Interno',
+            'descripcion' => 'Error al procesar el árbol sintáctico: ' . $e->getMessage(),
+            'linea'       => 0,
+            'columna'     => 0,
+        ];
     }
 
-    // 4. Construir AST
-    $astBuilder = new GolampiASTBuilder();
-    $ast        = $astBuilder->build($tree);
-
-    // 5. Generar DOT e imprimirlo en la terminal del servidor PHP
-    $dot = astToDotString($ast);
-    $sep = str_repeat('=', 60);
-    file_put_contents('php://stderr', "\n{$sep}\n AST — Graphviz DOT\n{$sep}\n{$dot}\n{$sep}\n\n");
-
-    // 6. Interpretar
-    $interpreter = new GolampiInterpreter();
-    $resultado   = $interpreter->run($tree, []);
-
+    // Devolver todos los errores de las tres fases juntos
     echo json_encode([
-        'salida'  => $resultado['salida'],
-        'errores' => $resultado['errores'],
-        'tabla'   => $resultado['tabla'],
+        'salida'  => $salida,
+        'errores' => array_merge($parseErrors, $semErrors),
+        'tabla'   => $tabla,
         'dot'     => $dot,
     ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
 

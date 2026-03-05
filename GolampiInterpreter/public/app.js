@@ -52,31 +52,144 @@ window.addEventListener("load", () => {
 window.addEventListener("resize", () => editor.refresh());
 
 // ─── Demo code ────────────────────────────────
-const DEMO_CODE = `// Golampi Interpreter — Ejemplo básico
-// Organización de Lenguajes y Compiladores 2
+const DEMO_CODE = `// ============================================================
+//  Golampi Interpreter — Demo completo
+//  Prueba: variables · constantes · arreglos · funciones
+//          flujo de control · operadores · strings · recursión
+// ============================================================
 
-func suma(a int32, b int32) int32 {
-    return a + b
+const LIMITE int32  = 50
+const BANNER string = "Golampi"
+
+// Hoisting: main llama estas funciones definidas después
+func cuadrado(n int32) int32 {
+    return n * n
+}
+
+func divMod(a int32, b int32) (int32, int32) {
+    return a / b, a % b
+}
+
+func fibonacci(n int32) int32 {
+    if n <= 1 {
+        return n
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2)
+}
+
+func esPar(n int32) bool {
+    return n % 2 == 0
 }
 
 func main() {
-    var x int32 = 10
-    var y int32 = 20
+    // ── Primitivos y constantes ───────────────────────────
+    fmt.Println("=== Intérprete", BANNER, "===")
 
-    fmt.Println("Hola Mundo!")
+    var entero   int32   = 42
+    var flotante float64 = 3.14159
+    var texto    string  = "hola mundo"
+    var bandera  bool    = true
+    var letra    rune    = 'G'
+    fmt.Println("int32:", entero, "| float64:", flotante)
+    fmt.Println("string:", texto, "| bool:", bandera, "| rune:", letra)
 
-    var resultado int32 = suma(x, y)
-    fmt.Println("Resultado:", resultado)
+    // ── Declaración corta ─────────────────────────────────
+    x := 20
+    y := 6
+    fmt.Println("x =", x, "| y =", y)
 
-    if resultado > 25 {
-        fmt.Println("El resultado es mayor que 25")
-    } else {
-        fmt.Println("El resultado es menor o igual a 25")
+    // ── Operadores de asignación ──────────────────────────
+    x += 10
+    y *= 3
+    x--
+    fmt.Println("x+=10, y*=3, x--  →  x=", x, "y=", y)
+
+    // ── Función simple ────────────────────────────────────
+    fmt.Println("cuadrado(7) =", cuadrado(7))
+
+    // ── Función con múltiple retorno ──────────────────────
+    cociente, resto := divMod(x, y)
+    fmt.Println(x, "/", y, "= cociente:", cociente, "resto:", resto)
+
+    // ── Recursión: Fibonacci ──────────────────────────────
+    fmt.Print("Fibonacci(0..7):")
+    for i := 0; i < 8; i++ {
+        fmt.Print(" ", fibonacci(i))
+    }
+    fmt.Println("")
+
+    // ── Arreglo 1D y for clásico ──────────────────────────
+    var notas [5]int32 = [5]int32{90, 75, 88, 95, 60}
+    var sumaNotas int32 = 0
+    for i := 0; i < 5; i++ {
+        sumaNotas += notas[i]
+    }
+    fmt.Println("Promedio notas:", sumaNotas / 5)
+
+    // ── Switch con default no último y multi-valor ─────────
+    var dia int32 = 6
+    switch dia {
+    default:
+        fmt.Println("Día desconocido")
+    case 1, 2, 3, 4, 5:
+        fmt.Println("Día hábil:", dia)
+    case 6, 7:
+        fmt.Println("Fin de semana, día:", dia)
     }
 
-    for i := 0; i < 3; i++ {
-        fmt.Println("Iteración:", i)
+    // ── Switch sin expresión (if-else encadenado) ──────────
+    var puntaje int32 = 78
+    switch {
+    case puntaje >= 90:
+        fmt.Println("Nota: A")
+    case puntaje >= 70:
+        fmt.Println("Nota: B")
+    default:
+        fmt.Println("Nota: C")
     }
+
+    // ── For while-style ───────────────────────────────────
+    var potencia int32 = 1
+    for potencia < 100 {
+        potencia *= 2
+    }
+    fmt.Println("Primera potencia de 2 >= 100:", potencia)
+
+    // ── For infinito con break ────────────────────────────
+    var acum int32 = 0
+    var j int32 = 0
+    for {
+        j++
+        acum += j
+        if acum >= LIMITE {
+            break
+        }
+    }
+    fmt.Println("Suma 1+2+... hasta >=" , LIMITE, ":", acum, "(j =", j, ")")
+
+    // ── Continue ──────────────────────────────────────────
+    fmt.Print("Impares del 1 al 15:")
+    for k := 1; k <= 15; k++ {
+        if esPar(k) {
+            continue
+        }
+        fmt.Print(" ", k)
+    }
+    fmt.Println("")
+
+    // ── Strings y funciones embebidas ─────────────────────
+    fmt.Println("len(texto):",       len(texto))
+    fmt.Println("substr(0,4):",      substr(texto, 0, 4))
+    fmt.Println("toString(42):",     toString(42))
+    fmt.Println("toInt(\"2025\"):",  toInt("2025"))
+    fmt.Println("typeOf(entero):",   typeOf(entero))
+    fmt.Println("typeOf(flotante):", typeOf(flotante))
+    fmt.Println("now():",            now())
+
+    // ── Printf con formato ────────────────────────────────
+    fmt.Printf("%s + %s = %s\n", toString(x), toString(y), toString(x + y))
+
+    fmt.Println("=== Fin ===")
 }
 `;
 
