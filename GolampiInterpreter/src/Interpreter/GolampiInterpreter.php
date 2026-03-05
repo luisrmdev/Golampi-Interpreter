@@ -327,6 +327,21 @@ class GolampiInterpreter
             $vals = array_map(fn($e) => $this->evalExpr($e), $exprs);
         }
 
+        // Al menos una variable debe ser nueva en el scope actual (spec §3.3.2)
+        $hasNew = false;
+        foreach ($ids as $name) {
+            if (!$this->env->existsInCurrentScope($name)) {
+                $hasNew = true;
+                break;
+            }
+        }
+        if (!$hasNew) {
+            throw new SemanticError(
+                'En una declaración corta (:=) al menos una variable debe ser nueva en el ámbito actual',
+                $line, $col
+            );
+        }
+
         foreach ($ids as $i => $name) {
             $val  = $vals[$i] ?? null;
             $type = $this->inferType($val);
