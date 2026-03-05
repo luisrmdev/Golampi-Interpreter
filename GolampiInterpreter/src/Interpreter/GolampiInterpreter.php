@@ -444,8 +444,8 @@ class GolampiInterpreter
             if (!is_array($arr)) {
                 throw new SemanticError("Acceso de índice en variable que no es arreglo", $line, $col);
             }
-            if (!isset($arr[$idx])) {
-                throw new SemanticError("Índice {$idx} fuera de rango", $line, $col);
+            if ($idx < 0 || !array_key_exists($idx, $arr)) {
+                throw new SemanticError("Índice {$idx} fuera de rango (longitud " . count($arr) . ")", $line, $col);
             }
             return $arr[$idx];
         } elseif ($lval instanceof DerefLvalueContext) {
@@ -464,14 +464,25 @@ class GolampiInterpreter
         if ($lval instanceof SimpleLvalueContext) {
             $this->env->set($lval->ID()->getText(), $value, $line, $col);
         } elseif ($lval instanceof IndexLvalueContext) {
-            $name = $this->getBaseName($lval->lvalue());
-            $arr  = $this->env->get($name, $line, $col);
-            if (!is_array($arr)) {
+            // §7.2 / §7.3: recopilar el camino de índices desde la dimensión más
+            // externa a la más interna y luego aplicar deepSetArray.
+            // Ejemplo: m[0][1] = 99 → baseName='m', indices=[0,1], valor=99
+            $indices = [];
+            $curr    = $lval;
+            while ($curr instanceof IndexLvalueContext) {
+                array_unshift($indices, (int) $this->evalExpr($curr->expr()));
+                $curr = $curr->lvalue();
+            }
+            if (!($curr instanceof SimpleLvalueContext)) {
+                throw new SemanticError("Lvalue de arreglo no válido", $line, $col);
+            }
+            $baseName = $curr->ID()->getText();
+            $base     = $this->env->get($baseName, $line, $col);
+            if (!is_array($base)) {
                 throw new SemanticError("Acceso de índice en variable que no es arreglo", $line, $col);
             }
-            $idx = (int) $this->evalExpr($lval->expr());
-            $arr[$idx] = $value;
-            $this->assignNestedArray($lval->lvalue(), $arr, $line, $col);
+            $base = $this->deepSetArray($base, $indices, $value, $line, $col);
+            $this->env->set($baseName, $base, $line, $col);
         } elseif ($lval instanceof DerefLvalueContext) {
             $name  = $this->getBaseName($lval->lvalue());
             $entry = $this->env->getEntry($name, $line, $col);
@@ -482,17 +493,39 @@ class GolampiInterpreter
         }
     }
 
-    /** Navega por lvalues anidados para asignar el arreglo modificado al nombre base */
-    private function assignNestedArray($lval, array $newArr, int $line, int $col): void
+    /**
+     * Asigna recursivamente un valor en un arreglo (potencialmente multidimensional).
+     * verificando límites de longitud en cada nivel (§7.1, §7.2, §7.3).
+     *
+     * @param array $arr     Arreglo (copia) sobre el que se opera.
+     * @param array $indices Lista de índices de más externo a más interno.
+     * @param mixed $value   Valor a asignar.
+     * @return array         El arreglo modificado.
+     */
+    private function deepSetArray(array $arr, array $indices, mixed $value, int $line, int $col): array
     {
-        if ($lval instanceof SimpleLvalueContext) {
-            $this->env->set($lval->ID()->getText(), $newArr, $line, $col);
-        } elseif ($lval instanceof IndexLvalueContext) {
-            $parentArr = $this->getLvalue($lval->lvalue(), $line, $col);
-            $idx = (int) $this->evalExpr($lval->expr());
-            $parentArr[$idx] = $newArr;
-            $this->assignNestedArray($lval->lvalue(), $parentArr, $line, $col);
+        $idx = array_shift($indices);
+        // §7.1 / §7.2 — verificar límites en escritura (indexación en cero)
+        if ($idx < 0 || !array_key_exists($idx, $arr)) {
+            throw new SemanticError(
+                "Índice {$idx} fuera de rango (longitud " . count($arr) . ")",
+                $line, $col
+            );
         }
+        if (empty($indices)) {
+            // Nivel hoja: asignar directamente
+            $arr[$idx] = $value;
+        } else {
+            // Nivel intermedio: descender recursivamente
+            if (!is_array($arr[$idx])) {
+                throw new SemanticError(
+                    "Acceso de índice en valor que no es arreglo (dimensión interna)",
+                    $line, $col
+                );
+            }
+            $arr[$idx] = $this->deepSetArray($arr[$idx], $indices, $value, $line, $col);
+        }
+        return $arr;
     }
 
     /** Obtiene el nombre de la variable base de un lvalue (para punteros) */
@@ -890,8 +923,8 @@ class GolampiInterpreter
             if (!is_array($arr)) {
                 throw new SemanticError("Acceso de índice en valor que no es arreglo", $line, $col);
             }
-            if (!array_key_exists($idx, $arr)) {
-                throw new SemanticError("Índice {$idx} fuera de rango", $line, $col);
+            if ($idx < 0 || !array_key_exists($idx, $arr)) {
+                throw new SemanticError("Índice {$idx} fuera de rango (longitud " . count($arr) . ")", $line, $col);
             }
             return [$arr[$idx]];
         }
@@ -1160,8 +1193,8 @@ class GolampiInterpreter
     private function zeroValue(string $type): mixed
     {
         return match ($type) {
-            'int32'   => 0,
-            'float32' => 0.0,
+            'int32', 'int'     => 0,
+            'float32', 'float64' => 0.0,
             'bool'    => false,
             'rune'    => 0,
             'string'  => '',

@@ -118,13 +118,31 @@ func main() {
     }
     fmt.Println("")
 
-    // ── Arreglo 1D y for clásico ──────────────────────────
+    // ── Arreglo 1D: declaración, lectura e indexación en 0 ──
     var notas [5]int32 = [5]int32{90, 75, 88, 95, 60}
     var sumaNotas int32 = 0
     for i := 0; i < 5; i++ {
         sumaNotas += notas[i]
     }
     fmt.Println("Promedio notas:", sumaNotas / 5)
+    notas[0] = 100                       // re-asignación, índice 0
+    fmt.Println("notas[0] tras modificar:", notas[0])
+
+    // ── Arreglo 2D: escritura y lectura multidimensional ──
+    var mat [2][3]int32
+    mat[0][0] = 1
+    mat[0][1] = 2
+    mat[0][2] = 3
+    mat[1][0] = 4
+    mat[1][1] = 5
+    mat[1][2] = 6
+    fmt.Println("mat[0][1] =", mat[0][1])
+    fmt.Println("mat[1][2] =", mat[1][2])
+    var sumaFila0 int32 = 0
+    for jj := 0; jj < 3; jj++ {
+        sumaFila0 += mat[0][jj]
+    }
+    fmt.Println("Suma fila 0:", sumaFila0)
 
     // ── Switch con default no último y multi-valor ─────────
     var dia int32 = 6
