@@ -132,7 +132,29 @@ class GolampiInterpreter
                 if ($topDecl->funcDecl() !== null) {
                     $fn   = $topDecl->funcDecl();
                     $name = $fn->ID()->getText();
-                    $this->functions[$name] = $fn;
+                    $fnLine = $fn->start->getLine();
+                    $fnCol  = $fn->start->getCharPositionInLine() + 1;
+                    // Detectar funciones duplicadas
+                    if (isset($this->functions[$name])) {
+                        $this->addError('Semántico',
+                            "Función '{$name}' ya fue declarada",
+                            $fnLine, $fnCol);
+                    } else {
+                        $this->functions[$name] = $fn;
+                    }
+                    // Validar que main no tenga parámetros ni tipo de retorno
+                    if ($name === 'main') {
+                        if ($fn->paramList() !== null && count($fn->paramList()->param()) > 0) {
+                            $this->addError('Semántico',
+                                "La función 'main' no puede recibir parámetros",
+                                $fnLine, $fnCol);
+                        }
+                        if ($fn->returnType() !== null) {
+                            $this->addError('Semántico',
+                                "La función 'main' no puede tener tipo de retorno",
+                                $fnLine, $fnCol);
+                        }
+                    }
                 }
             }
 
@@ -174,6 +196,11 @@ class GolampiInterpreter
      */
     private function callFunction(string $name, array $args, int $line, int $col): array
     {
+        // Bloquear llamadas explícitas a main desde código de usuario
+        // (el runtime la invoca con line=0,col=0)
+        if ($name === 'main' && ($line !== 0 || $col !== 0)) {
+            throw new SemanticError("La función 'main' no puede ser invocada explícitamente", $line, $col);
+        }
         if (!isset($this->functions[$name])) {
             throw new SemanticError("Función '{$name}' no declarada", $line, $col);
         }
@@ -1044,10 +1071,29 @@ class GolampiInterpreter
 
             case 'substr':
                 // substr(cadena, inicio, longitud)
-                $str   = (string) ($args[0] ?? '');
-                $start = (int) ($args[1] ?? 0);
+                $str    = (string) ($args[0] ?? '');
+                $start  = (int)   ($args[1] ?? 0);
                 $lenArg = isset($args[2]) ? (int) $args[2] : null;
-                return $lenArg !== null ? mb_substr($str, $start, $lenArg) : mb_substr($str, $start);
+                $strLen = mb_strlen($str);
+                if ($start < 0 || $start > $strLen) {
+                    throw new SemanticError(
+                        "substr: índice inicial {$start} fuera de rango (longitud {$strLen})",
+                        $line, $col);
+                }
+                if ($lenArg !== null) {
+                    if ($lenArg < 0) {
+                        throw new SemanticError(
+                            "substr: longitud {$lenArg} no puede ser negativa",
+                            $line, $col);
+                    }
+                    if ($start + $lenArg > $strLen) {
+                        throw new SemanticError(
+                            "substr: rango [{$start}, " . ($start + $lenArg) . ") fuera de rango (longitud {$strLen})",
+                            $line, $col);
+                    }
+                    return mb_substr($str, $start, $lenArg);
+                }
+                return mb_substr($str, $start);
 
             case 'typeof':
             case 'typeOf':
