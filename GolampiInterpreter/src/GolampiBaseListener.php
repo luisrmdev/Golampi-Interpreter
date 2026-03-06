@@ -1,9 +1,10 @@
 <?php
 
 /*
- * Generated from Golampi.g4 by ANTLR 4.13.1
+ * Generated from Golampi.g4 by ANTLR 4.13.2
  */
 
+namespace Context;
 
 use Antlr\Antlr4\Runtime\ParserRuleContext;
 use Antlr\Antlr4\Runtime\Tree\ErrorNode;
@@ -1134,6 +1135,32 @@ class GolampiBaseListener implements GolampiListener
 	 * The default implementation does nothing.
 	 */
 	public function exitBaseDimArrayType(Context\BaseDimArrayTypeContext $context): void {}
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function enterSliceMultiDimType(Context\SliceMultiDimTypeContext $context): void {}
+
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function exitSliceMultiDimType(Context\SliceMultiDimTypeContext $context): void {}
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function enterSliceBaseType(Context\SliceBaseTypeContext $context): void {}
+
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function exitSliceBaseType(Context\SliceBaseTypeContext $context): void {}
 	/**
 	 * {@inheritdoc}
 	 *

@@ -354,10 +354,12 @@ type_
     | LBRACK expr RBRACK type_              # TypeArray
     ;
 
-// Tipo del arreglo cuando se usa en literales (permite [2][3]int32)
+// Tipo del arreglo cuando se usa en literales (permite [2][3]int32 y []int32)
 arrayType
     : LBRACK expr RBRACK arrayType          # MultiDimArrayType
     | LBRACK expr RBRACK primitiveType      # BaseDimArrayType
+    | LBRACK RBRACK arrayType               # SliceMultiDimType
+    | LBRACK RBRACK primitiveType           # SliceBaseType
     ;
 
 primitiveType

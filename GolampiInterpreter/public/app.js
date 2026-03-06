@@ -199,13 +199,13 @@ func main() {
     fmt.Println("len(texto):",       len(texto))
     fmt.Println("substr(0,4):",      substr(texto, 0, 4))
     fmt.Println("toString(42):",     toString(42))
-    fmt.Println("toInt(\"2025\"):",  toInt("2025"))
+    fmt.Println("toInt(2025):",  toInt("2025"))
     fmt.Println("typeOf(entero):",   typeOf(entero))
     fmt.Println("typeOf(flotante):", typeOf(flotante))
     fmt.Println("now():",            now())
 
     // ── Printf con formato ────────────────────────────────
-    fmt.Printf("%s + %s = %s\n", toString(x), toString(y), toString(x + y))
+    fmt.Printf("%s + %s = %s\\n", toString(x), toString(y), toString(x + y))
 
     fmt.Println("=== Fin ===")
 }

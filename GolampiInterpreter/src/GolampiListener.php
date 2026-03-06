@@ -1,9 +1,10 @@
 <?php
 
 /*
- * Generated from Golampi.g4 by ANTLR 4.13.1
+ * Generated from Golampi.g4 by ANTLR 4.13.2
  */
 
+namespace Context;
 use Antlr\Antlr4\Runtime\Tree\ParseTreeListener;
 
 /**
@@ -997,6 +998,30 @@ interface GolampiListener extends ParseTreeListener {
 	 * @param $context The parse tree.
 	 */
 	public function exitBaseDimArrayType(Context\BaseDimArrayTypeContext $context): void;
+	/**
+	 * Enter a parse tree produced by the `SliceMultiDimType`
+	 * labeled alternative in {@see GolampiParser::arrayType()}.
+	 * @param $context The parse tree.
+	 */
+	public function enterSliceMultiDimType(Context\SliceMultiDimTypeContext $context): void;
+	/**
+	 * Exit a parse tree produced by the `SliceMultiDimType` labeled alternative
+	 * in {@see GolampiParser::arrayType()}.
+	 * @param $context The parse tree.
+	 */
+	public function exitSliceMultiDimType(Context\SliceMultiDimTypeContext $context): void;
+	/**
+	 * Enter a parse tree produced by the `SliceBaseType`
+	 * labeled alternative in {@see GolampiParser::arrayType()}.
+	 * @param $context The parse tree.
+	 */
+	public function enterSliceBaseType(Context\SliceBaseTypeContext $context): void;
+	/**
+	 * Exit a parse tree produced by the `SliceBaseType` labeled alternative
+	 * in {@see GolampiParser::arrayType()}.
+	 * @param $context The parse tree.
+	 */
+	public function exitSliceBaseType(Context\SliceBaseTypeContext $context): void;
 	/**
 	 * Enter a parse tree produced by the `Int32Type`
 	 * labeled alternative in {@see GolampiParser::primitiveType()}.

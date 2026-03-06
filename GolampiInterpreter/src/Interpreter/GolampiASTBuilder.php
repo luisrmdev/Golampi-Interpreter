@@ -85,6 +85,8 @@ use Context\ExprArrayElementContext;
 use Context\TypePrimitiveContext;
 use Context\TypePointerContext;
 use Context\TypeArrayContext;
+use Context\MultiDimArrayTypeContext;
+use Context\BaseDimArrayTypeContext;
 
 class GolampiASTBuilder
 {
@@ -475,9 +477,9 @@ class GolampiASTBuilder
 
     private function buildArrayLit(ArrayLitContext $ctx): array
     {
-        $typeText = $this->typeText($ctx->type_());
+        $typeText = $this->arrayTypeText($ctx->arrayType());
         $elems    = [];
-        foreach ($ctx->arrayElements()->arrayElement() as $ae) {
+        foreach (($ctx->arrayElements() !== null ? $ctx->arrayElements()->arrayElement() : []) as $ae) {
             if ($ae instanceof ExplicitArrayElementContext) {
                 $inner = $ae->arrayElements();
                 if ($inner !== null) {
@@ -533,6 +535,21 @@ class GolampiASTBuilder
         }
         // TypePrimitiveContext or fallback
         return $typeCtx->getText();
+    }
+
+    /** Convierte un contexto arrayType (MultiDim / BaseDim) a texto legible. */
+    private function arrayTypeText($arrayTypeCtx): string
+    {
+        if ($arrayTypeCtx === null) return '';
+        if ($arrayTypeCtx instanceof MultiDimArrayTypeContext) {
+            $size = $arrayTypeCtx->expr()->getText();
+            return '[' . $size . ']' . $this->arrayTypeText($arrayTypeCtx->arrayType());
+        }
+        if ($arrayTypeCtx instanceof BaseDimArrayTypeContext) {
+            $size = $arrayTypeCtx->expr()->getText();
+            return '[' . $size . ']' . $arrayTypeCtx->primitiveType()->getText();
+        }
+        return $arrayTypeCtx->getText();
     }
 
     /**

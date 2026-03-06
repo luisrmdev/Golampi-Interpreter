@@ -782,6 +782,11 @@ class GolampiInterpreter
             $line  = $expr->start->getLine();
             $col   = $expr->start->getCharPositionInLine() + 1;
             if ($left === null || $right === null) {
+                // nil sólo se puede comparar con == y !=
+                if ($op === '==' || $op === '!=') {
+                    $result = $op === '==' ? ($left === $right) : ($left !== $right);
+                    return [$result];
+                }
                 throw new SemanticError("Operador relacional '{$op}' no aplicable a nil", $line, $col);
             }
             // Promoción int32 → float32 para comparación numérica
