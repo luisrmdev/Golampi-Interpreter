@@ -1,15 +1,8 @@
 <?php
-/**
- * Signals.php
- * Excepciones de control de flujo para el intérprete Golampi.
- *
- * Se usan como señales (no como errores) para implementar:
- *   return, break, continue
- */
+// senales de control de flujo: return, break, continue; y error semantico
 
 class ReturnSignal extends RuntimeException
 {
-    /** @var array Valores retornados (puede ser uno o varios) */
     public array $values;
 
     public function __construct(array $values)
@@ -35,10 +28,6 @@ class ContinueSignal extends RuntimeException
     }
 }
 
-/**
- * Señal lanzada cuando ocurre un error semántico que impide continuar
- * la ejecución del bloque actual (variable no declarada, etc.)
- */
 class SemanticError extends RuntimeException
 {
     public int $line;

@@ -4,6 +4,8 @@
  * Generated from Golampi.g4 by ANTLR 4.13.1
  */
 
+namespace Context;
+
 use Antlr\Antlr4\Runtime\Tree\ParseTreeVisitor;
 
 /**
@@ -333,6 +335,36 @@ interface GolampiVisitor extends ParseTreeVisitor
 	 * @return mixed The visitor result.
 	 */
 	public function visitIfStmt(Context\IfStmtContext $context);
+
+	/**
+	 * Visit a parse tree produced by the `IfInitVar` labeled alternative
+	 * in {@see GolampiParser::ifInit()}.
+	 *
+	 * @param Context\IfInitVarContext $context The parse tree.
+	 *
+	 * @return mixed The visitor result.
+	 */
+	public function visitIfInitVar(Context\IfInitVarContext $context);
+
+	/**
+	 * Visit a parse tree produced by the `IfInitShort` labeled alternative
+	 * in {@see GolampiParser::ifInit()}.
+	 *
+	 * @param Context\IfInitShortContext $context The parse tree.
+	 *
+	 * @return mixed The visitor result.
+	 */
+	public function visitIfInitShort(Context\IfInitShortContext $context);
+
+	/**
+	 * Visit a parse tree produced by the `IfInitAssign` labeled alternative
+	 * in {@see GolampiParser::ifInit()}.
+	 *
+	 * @param Context\IfInitAssignContext $context The parse tree.
+	 *
+	 * @return mixed The visitor result.
+	 */
+	public function visitIfInitAssign(Context\IfInitAssignContext $context);
 
 	/**
 	 * Visit a parse tree produced by the `ForInfinite` labeled alternative
@@ -819,6 +851,16 @@ interface GolampiVisitor extends ParseTreeVisitor
 	public function visitTypePointer(Context\TypePointerContext $context);
 
 	/**
+	 * Visit a parse tree produced by the `TypeSlice` labeled alternative
+	 * in {@see GolampiParser::type_()}.
+	 *
+	 * @param Context\TypeSliceContext $context The parse tree.
+	 *
+	 * @return mixed The visitor result.
+	 */
+	public function visitTypeSlice(Context\TypeSliceContext $context);
+
+	/**
 	 * Visit a parse tree produced by the `TypeArray` labeled alternative
 	 * in {@see GolampiParser::type_()}.
 	 *
@@ -847,6 +889,26 @@ interface GolampiVisitor extends ParseTreeVisitor
 	 * @return mixed The visitor result.
 	 */
 	public function visitBaseDimArrayType(Context\BaseDimArrayTypeContext $context);
+
+	/**
+	 * Visit a parse tree produced by the `SliceMultiDimType` labeled alternative
+	 * in {@see GolampiParser::arrayType()}.
+	 *
+	 * @param Context\SliceMultiDimTypeContext $context The parse tree.
+	 *
+	 * @return mixed The visitor result.
+	 */
+	public function visitSliceMultiDimType(Context\SliceMultiDimTypeContext $context);
+
+	/**
+	 * Visit a parse tree produced by the `SliceBaseType` labeled alternative
+	 * in {@see GolampiParser::arrayType()}.
+	 *
+	 * @param Context\SliceBaseTypeContext $context The parse tree.
+	 *
+	 * @return mixed The visitor result.
+	 */
+	public function visitSliceBaseType(Context\SliceBaseTypeContext $context);
 
 	/**
 	 * Visit a parse tree produced by the `Int32Type` labeled alternative

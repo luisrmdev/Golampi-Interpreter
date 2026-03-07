@@ -1,17 +1,6 @@
 <?php
 
-/**
- * GolampiASTBuilder
- *
- * Recorre el árbol de análisis concreto (CST) producido por ANTLR4
- * y construye un Árbol de Sintaxis Abstracta (AST) simplificado
- * como un array anidado serializable a JSON.
- *
- * Cada nodo tiene la forma:
- *   [ "type" => "...", "label" => "...", "children" => [...] ]
- *
- * "label" es opcional: contiene el token o el operador cuando tiene sentido.
- */
+// constructor de ast simplificado desde el cst de antlr4
 
 use Context\ProgramContext;
 use Context\FuncDeclContext;
@@ -23,6 +12,9 @@ use Context\AssignStmtContext;
 use Context\AugAssignStmtContext;
 use Context\IncDecStmtContext;
 use Context\IfStmtContext;
+use Context\IfInitVarContext;
+use Context\IfInitShortContext;
+use Context\IfInitAssignContext;
 use Context\ForInfiniteContext;
 use Context\ForWhileContext;
 use Context\ForClassicContext;
@@ -87,21 +79,17 @@ use Context\TypePointerContext;
 use Context\TypeArrayContext;
 use Context\MultiDimArrayTypeContext;
 use Context\BaseDimArrayTypeContext;
+use Context\SliceBaseTypeContext;
+use Context\SliceMultiDimTypeContext;
 
 class GolampiASTBuilder
 {
-    // ──────────────────────────────────────────────────────────────────────
-    // Public entry point
-    // ──────────────────────────────────────────────────────────────────────
 
-    public function build(ProgramContext $ctx): array
+    public function build($ctx): array
     {
         return $this->buildProgram($ctx);
     }
 
-    // ──────────────────────────────────────────────────────────────────────
-    // Program
-    // ──────────────────────────────────────────────────────────────────────
 
     private function buildProgram(ProgramContext $ctx): array
     {
@@ -119,16 +107,12 @@ class GolampiASTBuilder
         return $this->node('Program', null, $children);
     }
 
-    // ──────────────────────────────────────────────────────────────────────
-    // Declarations
-    // ──────────────────────────────────────────────────────────────────────
 
     private function buildFuncDecl(FuncDeclContext $ctx): array
     {
         $name    = $ctx->ID()->getText();
         $children = [];
 
-        // Parameters
         $paramList = $ctx->paramList();
         if ($paramList !== null) {
             $params = [];
@@ -140,13 +124,11 @@ class GolampiASTBuilder
             $children[] = $this->node('ParamList', '(vacío)');
         }
 
-        // Return type
         $retType = $ctx->returnType();
         if ($retType !== null) {
             $children[] = $this->node('ReturnType', $retType->getText());
         }
 
-        // Body
         $children[] = $this->buildBlock($ctx->block());
 
         return $this->node('FuncDecl', $name, $children);
@@ -179,9 +161,6 @@ class GolampiASTBuilder
         return $this->node('ShortVarDecl', implode(', ', $ids), $children);
     }
 
-    // ──────────────────────────────────────────────────────────────────────
-    // Block
-    // ──────────────────────────────────────────────────────────────────────
 
     private function buildBlock(BlockContext $ctx): array
     {
@@ -189,9 +168,6 @@ class GolampiASTBuilder
         return $this->node('Block', null, $children);
     }
 
-    // ──────────────────────────────────────────────────────────────────────
-    // Statements
-    // ──────────────────────────────────────────────────────────────────────
 
     private function buildStmt($stmt): array
     {
@@ -270,13 +246,26 @@ class GolampiASTBuilder
         return $this->node('Return', null, $exprs);
     }
 
-    // ──────────────────────────────────────────────────────────────────────
-    // Control flow
-    // ──────────────────────────────────────────────────────────────────────
 
     private function buildIf(IfStmtContext $ctx): array
     {
-        $children = [$this->buildExpr($ctx->expr()), $this->buildBlock($ctx->block(0))];
+        $children = [];
+
+        // Inicialización opcional: if init; cond { }
+        if ($ctx->ifInit() !== null) {
+            $init = $ctx->ifInit();
+            if ($init instanceof IfInitVarContext) {
+                $children[] = $this->node('IfInit', null, [$this->buildVarDecl($init->varDecl())]);
+            } elseif ($init instanceof IfInitShortContext) {
+                $children[] = $this->node('IfInit', null, [$this->buildShortVarDecl($init->shortVarDecl())]);
+            } elseif ($init instanceof IfInitAssignContext) {
+                $children[] = $this->node('IfInit', null, [$this->buildAssign($init->assignStmt())]);
+            }
+        }
+
+        $children[] = $this->buildExpr($ctx->expr());
+        $children[] = $this->buildBlock($ctx->block(0));
+
         if ($ctx->ifStmt() !== null) {
             $children[] = $this->buildIf($ctx->ifStmt());
         } elseif ($ctx->block(1) !== null) {
@@ -366,9 +355,6 @@ class GolampiASTBuilder
         return $this->node('Switch', null, $children);
     }
 
-    // ──────────────────────────────────────────────────────────────────────
-    // Expressions
-    // ──────────────────────────────────────────────────────────────────────
 
     private function buildExpr($expr): array
     {
@@ -498,9 +484,6 @@ class GolampiASTBuilder
         return $this->node('ArrayLit', $typeText, $elems);
     }
 
-    // ──────────────────────────────────────────────────────────────────────
-    // Lvalues
-    // ──────────────────────────────────────────────────────────────────────
 
     private function buildLvalue($lv): array
     {
@@ -519,9 +502,6 @@ class GolampiASTBuilder
         return $this->node('Lvalue', get_class($lv));
     }
 
-    // ──────────────────────────────────────────────────────────────────────
-    // Helpers
-    // ──────────────────────────────────────────────────────────────────────
 
     private function typeText($typeCtx): string
     {
@@ -537,7 +517,6 @@ class GolampiASTBuilder
         return $typeCtx->getText();
     }
 
-    /** Convierte un contexto arrayType (MultiDim / BaseDim) a texto legible. */
     private function arrayTypeText($arrayTypeCtx): string
     {
         if ($arrayTypeCtx === null) return '';
@@ -549,18 +528,19 @@ class GolampiASTBuilder
             $size = $arrayTypeCtx->expr()->getText();
             return '[' . $size . ']' . $arrayTypeCtx->primitiveType()->getText();
         }
+        if ($arrayTypeCtx instanceof SliceBaseTypeContext) {
+            return '[]' . $arrayTypeCtx->primitiveType()->getText();
+        }
+        if ($arrayTypeCtx instanceof SliceMultiDimTypeContext) {
+            return '[]' . $this->arrayTypeText($arrayTypeCtx->arrayType());
+        }
         return $arrayTypeCtx->getText();
     }
 
-    /**
-     * Helper to build a node array.
-     * Children with 0 elements are omitted to keep the JSON compact.
-     */
     private function node(string $type, ?string $label = null, array $children = []): array
     {
         $n = ['type' => $type];
         if ($label !== null && $label !== '') $n['label'] = $label;
-        // Filter null children
         $children = array_values(array_filter($children));
         if (!empty($children)) $n['children'] = $children;
         return $n;

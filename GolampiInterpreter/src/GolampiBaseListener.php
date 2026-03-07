@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Generated from Golampi.g4 by ANTLR 4.13.2
+ * Generated from Golampi.g4 by ANTLR 4.13.1
  */
 
 namespace Context;
@@ -459,6 +459,45 @@ class GolampiBaseListener implements GolampiListener
 	 * The default implementation does nothing.
 	 */
 	public function exitIfStmt(Context\IfStmtContext $context): void {}
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function enterIfInitVar(Context\IfInitVarContext $context): void {}
+
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function exitIfInitVar(Context\IfInitVarContext $context): void {}
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function enterIfInitShort(Context\IfInitShortContext $context): void {}
+
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function exitIfInitShort(Context\IfInitShortContext $context): void {}
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function enterIfInitAssign(Context\IfInitAssignContext $context): void {}
+
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function exitIfInitAssign(Context\IfInitAssignContext $context): void {}
 	/**
 	 * {@inheritdoc}
 	 *
@@ -1096,6 +1135,19 @@ class GolampiBaseListener implements GolampiListener
 	 * The default implementation does nothing.
 	 */
 	public function exitTypePointer(Context\TypePointerContext $context): void {}
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function enterTypeSlice(Context\TypeSliceContext $context): void {}
+
+	/**
+	 * {@inheritdoc}
+	 *
+	 * The default implementation does nothing.
+	 */
+	public function exitTypeSlice(Context\TypeSliceContext $context): void {}
 	/**
 	 * {@inheritdoc}
 	 *

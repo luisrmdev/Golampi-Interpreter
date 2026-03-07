@@ -10,26 +10,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-// ─── Autoloaders ──────────────────────────────────────────────────────────────
+// autoloaders
 require_once __DIR__ . '/../vendor/autoload.php';
 
-// ANTLR4 generated files (global namespace)
+// archivos generados por ANTLR4 (namespace global)
 require_once __DIR__ . '/../src/GolampiLexer.php';
 require_once __DIR__ . '/../src/GolampiParser.php';
+require_once __DIR__ . '/../src/ContextAliases.php';
 require_once __DIR__ . '/../src/GolampiListener.php';
 require_once __DIR__ . '/../src/GolampiBaseListener.php';
 
-// Interpreter files
+// interprete
 require_once __DIR__ . '/../src/Interpreter/Signals.php';
 require_once __DIR__ . '/../src/Interpreter/Environment.php';
 require_once __DIR__ . '/../src/Interpreter/GolampiErrorListener.php';
+require_once __DIR__ . '/../src/Interpreter/GolampiErrorStrategy.php';
 require_once __DIR__ . '/../src/Interpreter/GolampiASTBuilder.php';
 require_once __DIR__ . '/../src/Interpreter/GolampiInterpreter.php';
 
 use Antlr\Antlr4\Runtime\InputStream;
 use Antlr\Antlr4\Runtime\CommonTokenStream;
+use Context\GolampiLexer;
+use Context\GolampiParser;
 
-// ─── AST → Graphviz DOT ───────────────────────────────────────────────────────
+// ast -> graphviz dot
 
 function dotEscLabel(string $str): string {
     return str_replace(
@@ -91,7 +95,7 @@ function astToDotString(array $ast): string {
     ));
 }
 
-// ─── Obtener código fuente ────────────────────────────────────────────────────
+// obtener codigo fuente
 $inputData = file_get_contents('php://input');
 $request   = json_decode($inputData, true);
 
@@ -109,28 +113,27 @@ if ($codigoGolampi === null) {
     exit;
 }
 
-// ─── Pipeline ANTLR4 ─────────────────────────────────────────────────────────
+// pipeline antlr4
 try {
-    // 1. Lexer
+    // 1. lexer
     $inputStream = InputStream::fromString($codigoGolampi);
     $lexer       = new GolampiLexer($inputStream);
     $lexer->removeErrorListeners();
     $lexErrorListener = new GolampiErrorListener('lex');
     $lexer->addErrorListener($lexErrorListener);
 
-    // 2. Token stream + Parser
+    // 2. token stream + parser
     $tokenStream = new CommonTokenStream($lexer);
     $parser      = new GolampiParser($tokenStream);
     $parser->removeErrorListeners();
     $synErrorListener = new GolampiErrorListener('syntax');
     $parser->addErrorListener($synErrorListener);
+    $parser->setErrorHandler(new GolampiErrorStrategy());
 
-    // 3. Parse
+    // 3. parse
     $tree = $parser->program();
 
-    // §3.4.1 — Recopilar errores léxicos y sintácticos ────────────────────────
-    // ANTLR4 ya realizó su propia recuperación y generó el árbol más completo
-    // posible; continuamos hacia la fase semántica sin abortar.
+    // errores de lex y sintaxis
     $parseErrors = array_merge(
         $lexErrorListener->getErrors(),
         $synErrorListener->getErrors()
@@ -142,25 +145,22 @@ try {
     $tabla     = [];
 
     try {
-        // 4. Construir AST
+        // 4. construir ast
         $astBuilder = new GolampiASTBuilder();
         $ast        = $astBuilder->build($tree);
 
-        // 5. Generar DOT e imprimirlo en la terminal del servidor PHP
+        // 5. generar dot
         $dot = astToDotString($ast);
         $sep = str_repeat('=', 60);
         file_put_contents('php://stderr', "\n{$sep}\n AST — Graphviz DOT\n{$sep}\n{$dot}\n{$sep}\n\n");
 
-        // 6. Interpretar — los SemanticError individuales ya se acumulan dentro
-        //    del intérprete; sólo llegan aquí errores fatales no recuperables.
+        // 6. interpretar
         $interpreter = new GolampiInterpreter();
         $resultado   = $interpreter->run($tree, []);
         $salida      = $resultado['salida'];
         $semErrors   = $resultado['errores'];
         $tabla       = $resultado['tabla'];
     } catch (\Throwable $e) {
-        // El árbol estaba demasiado dañado para interpretar: se registra como
-        // error interno pero los errores léxicos/sintácticos ya están capturados.
         $semErrors[] = [
             'tipo'        => 'Interno',
             'descripcion' => 'Error al procesar el árbol sintáctico: ' . $e->getMessage(),

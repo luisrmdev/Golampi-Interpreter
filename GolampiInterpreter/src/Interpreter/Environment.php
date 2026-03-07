@@ -1,41 +1,15 @@
 <?php
-/**
- * Environment.php
- * Gestión de entornos (alcances) de variables en el intérprete Golampi.
- *
- * Implementa una pila de scopes (ámbitos). Cada scope es un mapa de
- * nombre → info de variable. La búsqueda siempre sube a los scopes
- * padres (alcance léxico).
- */
+// gestion de scopes y tabla de simbolos
 
 class Environment
 {
-    /**
-     * Pila de scopes. Cada scope es un array asociativo:
-     *   name => [
-     *     'type'    => string,
-     *     'value'   => mixed,
-     *     'isConst' => bool,
-     *     'isRef'   => bool,    // si es puntero apuntando a otra variable
-     *     'refKey'  => string,  // nombre de la variable apuntada (para punteros)
-     *     'ambito'  => string,  // nombre del scope para symbol table
-     *     'line'    => int,
-     *     'col'     => int,
-     *   ]
-     * @var array<array<string, mixed>>
-     */
     private array $scopes = [];
 
-    /** Nombre del scope actual */
     private array $scopeNames = [];
 
-    /**
-     * Tabla de todos los símbolos detectados (para el reporte)
-     * @var array<array<string, mixed>>
-     */
     private array $symbolTable = [];
 
-    // ─── Scope management ───────────────────────────────────────
+    // scope management
 
     public function pushScope(string $name = 'block'): void
     {
@@ -56,12 +30,8 @@ class Environment
         return end($this->scopeNames) ?: 'global';
     }
 
-    // ─── Variable declaration ────────────────────────────────────
+    // variable declaration
 
-    /**
-     * Declara una variable en el scope actual.
-     * @throws SemanticError si el nombre ya existe en el scope actual.
-     */
     public function define(
         string $name,
         string $type,
@@ -93,8 +63,9 @@ class Environment
             'col'     => $col,
         ];
 
-        // Registrar en la tabla de símbolos
-        $this->symbolTable[] = [
+        // guardar en tabla de simbolos
+        $key = "{$name}|{$ambito}|{$line}|{$col}";
+        $this->symbolTable[$key] = [
             'identificador' => $name,
             'tipo'          => $type,
             'valor'         => $this->valueForTable($value),
@@ -104,9 +75,19 @@ class Environment
         ];
     }
 
-    /**
-     * Declare a pointer variable pointing to another variable.
-     */
+    public function defineFunction(string $name, int $line, int $col): void
+    {
+        $key = "{$name}|global|{$line}|{$col}";
+        $this->symbolTable[$key] = [
+            'identificador' => $name,
+            'tipo'          => 'función',
+            'valor'         => null,
+            'ambito'        => 'global',
+            'linea'         => $line,
+            'columna'       => $col,
+        ];
+    }
+
     public function defineRef(
         string $name,
         string $refKey,
@@ -127,14 +108,21 @@ class Environment
             'line'    => $line,
             'col'     => $col,
         ];
+
+        // Registrar puntero en la tabla de símbolos
+        $key = "{$name}|{$ambito}|{$line}|{$col}";
+        $this->symbolTable[$key] = [
+            'identificador' => $name,
+            'tipo'          => '*' . $type,
+            'valor'         => null,
+            'ambito'        => $ambito,
+            'linea'         => $line,
+            'columna'       => $col,
+        ];
     }
 
-    // ─── Variable access ─────────────────────────────────────────
+    // variable access
 
-    /**
-     * Busca una variable en todos los scopes (del más interno al más externo).
-     * Retorna null si no existe.
-     */
     public function lookup(string $name): ?array
     {
         for ($i = count($this->scopes) - 1; $i >= 0; $i--) {
@@ -148,10 +136,6 @@ class Environment
         return null;
     }
 
-    /**
-     * Obtiene el valor de una variable.
-     * @throws SemanticError si no está declarada.
-     */
     public function get(string $name, int $line = 0, int $col = 0): mixed
     {
         $result = $this->lookup($name);
@@ -172,9 +156,6 @@ class Environment
         return $entry['value'];
     }
 
-    /**
-     * Obtiene la entrada completa de una variable (tipo, valor, isConst…).
-     */
     public function getEntry(string $name, int $line = 0, int $col = 0): array
     {
         $result = $this->lookup($name);
@@ -188,10 +169,6 @@ class Environment
         return $result['entry'];
     }
 
-    /**
-     * Actualiza el valor de una variable existente.
-     * @throws SemanticError si no existe o es constante.
-     */
     public function set(string $name, mixed $value, int $line = 0, int $col = 0): void
     {
         $result = $this->lookup($name);
@@ -220,40 +197,46 @@ class Environment
 
         $entry['value'] = $value;
 
-        // Actualizar symbol table (último registro)
-        for ($i = count($this->symbolTable) - 1; $i >= 0; $i--) {
-            if ($this->symbolTable[$i]['identificador'] === $name) {
-                $this->symbolTable[$i]['valor'] = $this->valueForTable($value);
-                break;
-            }
+        // actualizar valor en tabla
+        $declAmbito = $entry['ambito'];
+        $declLine   = $entry['line'];
+        $declCol    = $entry['col'];
+        $key = "{$name}|{$declAmbito}|{$declLine}|{$declCol}";
+        if (isset($this->symbolTable[$key])) {
+            $this->symbolTable[$key]['valor'] = $this->valueForTable($value);
         }
     }
 
-    /**
-     * Verifica si una variable existe en el scope actual (sin subir).
-     */
     public function existsInCurrentScope(string $name): bool
     {
         $currentScope = count($this->scopes) - 1;
         return isset($this->scopes[$currentScope][$name]);
     }
 
-    /**
-     * Verifica si una variable existe en algún scope.
-     */
     public function exists(string $name): bool
     {
         return $this->lookup($name) !== null;
     }
 
-    // ─── Symbol table ─────────────────────────────────────────────
+    // symbol table
 
     public function getSymbolTable(): array
     {
-        return $this->symbolTable;
+        $entries = array_values($this->symbolTable);
+
+        usort($entries, static function (array $a, array $b): int {
+            $aIsFunc = $a['tipo'] === 'función' ? 0 : 1;
+            $bIsFunc = $b['tipo'] === 'función' ? 0 : 1;
+            if ($aIsFunc !== $bIsFunc) {
+                return $aIsFunc - $bIsFunc;
+            }
+            return $a['linea'] <=> $b['linea'];
+        });
+
+        return $entries;
     }
 
-    // ─── Helpers ─────────────────────────────────────────────────
+    // helpers
 
     private function valueForTable(mixed $value): mixed
     {

@@ -1,7 +1,7 @@
 <?php
 
 /*
- * Generated from Golampi.g4 by ANTLR 4.13.2
+ * Generated from Golampi.g4 by ANTLR 4.13.1
  */
 
 namespace Context;
@@ -386,6 +386,42 @@ interface GolampiListener extends ParseTreeListener {
 	 * @param $context The parse tree.
 	 */
 	public function exitIfStmt(Context\IfStmtContext $context): void;
+	/**
+	 * Enter a parse tree produced by the `IfInitVar`
+	 * labeled alternative in {@see GolampiParser::ifInit()}.
+	 * @param $context The parse tree.
+	 */
+	public function enterIfInitVar(Context\IfInitVarContext $context): void;
+	/**
+	 * Exit a parse tree produced by the `IfInitVar` labeled alternative
+	 * in {@see GolampiParser::ifInit()}.
+	 * @param $context The parse tree.
+	 */
+	public function exitIfInitVar(Context\IfInitVarContext $context): void;
+	/**
+	 * Enter a parse tree produced by the `IfInitShort`
+	 * labeled alternative in {@see GolampiParser::ifInit()}.
+	 * @param $context The parse tree.
+	 */
+	public function enterIfInitShort(Context\IfInitShortContext $context): void;
+	/**
+	 * Exit a parse tree produced by the `IfInitShort` labeled alternative
+	 * in {@see GolampiParser::ifInit()}.
+	 * @param $context The parse tree.
+	 */
+	public function exitIfInitShort(Context\IfInitShortContext $context): void;
+	/**
+	 * Enter a parse tree produced by the `IfInitAssign`
+	 * labeled alternative in {@see GolampiParser::ifInit()}.
+	 * @param $context The parse tree.
+	 */
+	public function enterIfInitAssign(Context\IfInitAssignContext $context): void;
+	/**
+	 * Exit a parse tree produced by the `IfInitAssign` labeled alternative
+	 * in {@see GolampiParser::ifInit()}.
+	 * @param $context The parse tree.
+	 */
+	public function exitIfInitAssign(Context\IfInitAssignContext $context): void;
 	/**
 	 * Enter a parse tree produced by the `ForInfinite`
 	 * labeled alternative in {@see GolampiParser::forStmt()}.
@@ -962,6 +998,18 @@ interface GolampiListener extends ParseTreeListener {
 	 * @param $context The parse tree.
 	 */
 	public function exitTypePointer(Context\TypePointerContext $context): void;
+	/**
+	 * Enter a parse tree produced by the `TypeSlice`
+	 * labeled alternative in {@see GolampiParser::type_()}.
+	 * @param $context The parse tree.
+	 */
+	public function enterTypeSlice(Context\TypeSliceContext $context): void;
+	/**
+	 * Exit a parse tree produced by the `TypeSlice` labeled alternative
+	 * in {@see GolampiParser::type_()}.
+	 * @param $context The parse tree.
+	 */
+	public function exitTypeSlice(Context\TypeSliceContext $context): void;
 	/**
 	 * Enter a parse tree produced by the `TypeArray`
 	 * labeled alternative in {@see GolampiParser::type_()}.

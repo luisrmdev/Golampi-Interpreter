@@ -20,15 +20,24 @@ grammar Golampi;
 // ================================================================
 
 // ─────────────────────────────────────────────────────────────────
-// Programa: secuencia de declaraciones de nivel superior
+// Programa: colección de declaraciones globales en CUALQUIER ORDEN.
+//
+// Soporta hoisting (Sección 3.3.14): las funciones pueden declararse
+// antes o después de main(), variables y constantes también.
+// La regla `topDecl*` acepta funcDecl | varDecl | constDecl en cualquier
+// posición y número de veces, hasta EOF.
 // ─────────────────────────────────────────────────────────────────
 
 program
     : topDecl* EOF
     ;
 
+// Terminador de instrucción: punto y coma explícito.
+// Los saltos de línea actúan como terminadores implícitos pero se manejan
+// en el canal HIDDEN (ver regla NEWLINE), accesibles desde el ErrorStrategy
+// para sincronizar la recuperación por línea sin exponer el token al parser.
 topDecl
-    : funcDecl          // func f(...) { }
+    : funcDecl          // func f(...) { }  ← puede aparecer en cualquier posición (hoisting)
     | varDecl   SEMI?   // var x int32 = 5
     | constDecl SEMI?   // const PI float32 = 3.14
     ;
@@ -162,14 +171,36 @@ incDecStmt
     ;
 
 // ─────────────────────────────────────────────────────────────────
-// Sentencia IF
-//   if condición { }
-//   if condición { } else { }
-//   if condición { } else if ... { }
+// Sentencia IF  (Sección 3.3.9)
+//
+//   Forma simple:       if condición { }
+//   Con else:           if condición { } else { }
+//   Con else if:        if condición { } else if ... { }
+//   Con inicialización: if init; condición { }          ← nuevo
+//     Ejemplo: if var k int32 = 15; k > 10 { }
+//
+// La inicialización crea una variable cuyo ámbito se limita al bloque
+// del if y sus ramas else (Sección 3.3.9).
+//
+// ORDEN DE ALTERNATIVAS: la forma con `ifInit` va primero porque ANTLR4
+// usa LL(*) y el lookahead necesita ver `IF (VAR|ID|LVALUE)` seguido de
+// SEMI para desambiguar.  Si pusiera la forma simple primero, ANTLR
+// trataría `var` como el inicio de la condición (error).
 // ─────────────────────────────────────────────────────────────────
 
 ifStmt
-    : IF expr block (ELSE (ifStmt | block))?
+    : IF ifInit SEMI expr block (ELSE (ifStmt | block))?   // if init; cond { }
+    | IF expr block (ELSE (ifStmt | block))?               // if cond { }
+    ;
+
+// Inicialización del if: declara o asigna una variable de ámbito local.
+//   var k int32 = 15     ← declaración con tipo explícito
+//   k := 15              ← declaración corta
+//   k = k + 1            ← asignación simple
+ifInit
+    : varDecl        # IfInitVar
+    | shortVarDecl   # IfInitShort
+    | assignStmt     # IfInitAssign
     ;
 
 // ─────────────────────────────────────────────────────────────────
@@ -351,6 +382,7 @@ arrayElement
 type_
     : primitiveType                         # TypePrimitive
     | STAR type_                            # TypePointer
+    | LBRACK RBRACK type_                   # TypeSlice
     | LBRACK expr RBRACK type_              # TypeArray
     ;
 
@@ -540,11 +572,29 @@ fragment ID_CONTINUE
     ;
 
 // ─────────────────────────────────────────────────────────────────
-// Espacios en blanco (ignorados)
+// Espacios en blanco y SALTOS DE LÍNEA
+//
+// DISEÑO DE DOS CANALES:
+//   • WS     (→ skip)          : espacios, tabuladores, \f — descartados.
+//   • NEWLINE (→ channel(HIDDEN)): saltos de línea enviados al canal HIDDEN.
+//
+// El parser NO ve NEWLINE en el canal DEFAULT, así que no interfiere
+// con ninguna regla gramatical.  Sin embargo, el GolampiErrorStrategy
+// puede acceder a los tokens HIDDEN del CommonTokenStream para detectar
+// el límite de línea durante la recuperación, sin necesidad de
+// exponer saltos de línea explícitos en la gramática.
 // ─────────────────────────────────────────────────────────────────
 
+// Espacios y tabuladores: descartados completamente
 WS
-    : [ \t\r\n\f]+ -> skip
+    : [ \t\f]+ -> skip
+    ;
+
+// Saltos de línea: enviados al canal HIDDEN, no al DEFAULT.
+// Permite al ErrorStrategy inspeccionarlos para sincronización por línea.
+// Cubre \n (Unix), \r\n (Windows) y \r aislado (Mac clásico).
+NEWLINE
+    : ('\r' '\n'? | '\n') -> channel(HIDDEN)
     ;
 
 // ─────────────────────────────────────────────────────────────────
