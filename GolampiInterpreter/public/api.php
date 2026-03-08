@@ -44,35 +44,12 @@ function dotEscLabel(string $str): string {
 }
 
 function astNodeVisit(array $node, int &$counter, array &$defs, array &$edges): string {
-    static $colors = [
-        'Program'      => '#1d4ed8', 'FuncDecl'     => '#7c3aed',
-        'Param'        => '#5b21b6', 'VarDecl'      => '#166534',
-        'ConstDecl'    => '#14532d', 'ShortVarDecl' => '#15803d',
-        'Block'        => '#3f3f46', 'If'           => '#92400e',
-        'ElseIf'       => '#b45309', 'Else'         => '#78350f',
-        'For'          => '#c2410c', 'ForClassic'   => '#b91c1c',
-        'ForWhile'     => '#c2410c', 'ForPost'      => '#dc2626',
-        'Switch'       => '#9f1239', 'Case'         => '#be123c',
-        'Default'      => '#9f1239', 'Return'       => '#0e7490',
-        'Break'        => '#0369a1', 'Continue'     => '#075985',
-        'Assign'       => '#1e3a8a', 'AugAssign'    => '#1d4ed8',
-        'IncDec'       => '#2563eb', 'BinaryExpr'   => '#374151',
-        'UnaryExpr'    => '#4b5563', 'Call'         => '#92400e',
-        'MethodCall'   => '#78350f', 'Index'        => '#451a03',
-        'Ident'        => '#374151', 'IntLit'       => '#064e3b',
-        'FloatLit'     => '#065f46', 'StringLit'    => '#4a1d96',
-        'BoolLit'      => '#1e3a5f', 'RuneLit'      => '#6b21a8',
-        'NilLit'       => '#374151', 'ArrayLit'     => '#155e75',
-        'Type'         => '#3f3f46',
-    ];
-
-    $id    = 'N' . ($counter++);
-    $type  = $node['type']  ?? '?';
-    $lbl   = isset($node['label'])
+    $id   = 'N' . ($counter++);
+    $type = $node['type'] ?? '?';
+    $lbl  = isset($node['label'])
         ? dotEscLabel($type) . '\\n' . dotEscLabel($node['label'])
         : dotEscLabel($type);
-    $color = $colors[$type] ?? '#374151';
-    $defs[] = "  {$id} [label=\"{$lbl}\", fillcolor=\"{$color}\"];";
+    $defs[] = "  {$id} [label=\"{$lbl}\"];";
 
     if (!empty($node['children'])) {
         foreach ($node['children'] as $child) {
@@ -88,9 +65,9 @@ function astToDotString(array $ast): string {
     astNodeVisit($ast, $counter, $defs, $edges);
     return implode("\n", array_merge(
         ['digraph AST {'],
-        ['  graph [bgcolor="transparent", rankdir="TB", nodesep=0.3, ranksep=0.5, splines=curved];'],
-        ['  node [shape=box, style="filled,rounded", fontname="Courier New,monospace", fontsize=9, fontcolor="white", margin="0.12,0.07", penwidth=0];'],
-        ['  edge [color="#555577", arrowsize=0.6, arrowhead=open];'],
+        ['  graph [rankdir="TB"];'],
+        ['  node [shape=box, style="filled", fillcolor="white", fontname="monospace", fontsize=10, fontcolor="black", color="black", penwidth=1];'],
+        ['  edge [color="black", arrowsize=0.8];'],
         $defs, $edges, ['}']
     ));
 }
