@@ -2,14 +2,12 @@
 let lastResult = "";
 let lastErrors = [];
 let lastSymbols = [];
-let lastDot = null;
 let currentFile = "sin_titulo.golampi";
 
 const txtEditor = document.getElementById("txtEditor");
 const consoleOutput = document.getElementById("consoleOutput");
 const nombreArchivo = document.getElementById("nombreArchivo");
 const fileInput = document.getElementById("fileInput");
-
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
@@ -55,7 +53,6 @@ function nuevoArchivo() {
   lastResult = "";
   lastErrors = [];
   lastSymbols = [];
-  lastDot = null;
   txtEditor.focus();
 }
 
@@ -148,14 +145,6 @@ function procesarRespuesta(datos) {
 
   lastErrors = Array.isArray(datos.errores) ? datos.errores : [];
   lastSymbols = Array.isArray(datos.tabla) ? datos.tabla : [];
-  lastDot = datos.dot ?? null;
-}
-
-// ── viz.js para exportar svg ──────────────────────────────────────────────────
-let _vizPromise = null;
-function getViz() {
-  if (!_vizPromise) _vizPromise = Viz.instance();
-  return _vizPromise;
 }
 
 // ── botones de descarga ───────────────────────────────────────────────────────
@@ -208,21 +197,3 @@ document.getElementById("btnDescargarTabla").addEventListener("click", () => {
 <tbody>${filas}</tbody></table></body></html>`;
   descargar("tabla_simbolos.html", html, "text/html");
 });
-
-// descargar ast como svg
-document
-  .getElementById("btnDescargarAST")
-  .addEventListener("click", async () => {
-    if (!lastDot) {
-      alert("No hay AST. Ejecuta el codigo primero.");
-      return;
-    }
-    try {
-      const viz = await getViz();
-      const svgEl = viz.renderSVGElement(lastDot);
-      const svgStr = new XMLSerializer().serializeToString(svgEl);
-      descargar("ast.svg", svgStr, "image/svg+xml");
-    } catch (err) {
-      alert("Error al generar SVG: " + err.message);
-    }
-  });

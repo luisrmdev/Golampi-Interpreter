@@ -33,45 +33,6 @@ use Antlr\Antlr4\Runtime\CommonTokenStream;
 use Context\GolampiLexer;
 use Context\GolampiParser;
 
-// ast -> graphviz dot
-
-function dotEscLabel(string $str): string {
-    return str_replace(
-        ['\\',  '"',   "\r", "\n"],
-        ['\\\\', '\\"', '',   '\\n'],
-        $str
-    );
-}
-
-function astNodeVisit(array $node, int &$counter, array &$defs, array &$edges): string {
-    $id   = 'N' . ($counter++);
-    $type = $node['type'] ?? '?';
-    $lbl  = isset($node['label'])
-        ? dotEscLabel($type) . '\\n' . dotEscLabel($node['label'])
-        : dotEscLabel($type);
-    $defs[] = "  {$id} [label=\"{$lbl}\"];";
-
-    if (!empty($node['children'])) {
-        foreach ($node['children'] as $child) {
-            $cid = astNodeVisit($child, $counter, $defs, $edges);
-            $edges[] = "  {$id} -> {$cid};";
-        }
-    }
-    return $id;
-}
-
-function astToDotString(array $ast): string {
-    $counter = 0; $defs = []; $edges = [];
-    astNodeVisit($ast, $counter, $defs, $edges);
-    return implode("\n", array_merge(
-        ['digraph AST {'],
-        ['  graph [rankdir="TB"];'],
-        ['  node [shape=box, style="filled", fillcolor="white", fontname="monospace", fontsize=10, fontcolor="black", color="black", penwidth=1];'],
-        ['  edge [color="black", arrowsize=0.8];'],
-        $defs, $edges, ['}']
-    ));
-}
-
 // obtener codigo fuente
 $inputData = file_get_contents('php://input');
 $request   = json_decode($inputData, true);
@@ -116,7 +77,6 @@ try {
         $synErrorListener->getErrors()
     );
 
-    $dot       = null;
     $salida    = '';
     $semErrors = [];
     $tabla     = [];
@@ -124,14 +84,9 @@ try {
     try {
         // 4. construir ast
         $astBuilder = new GolampiASTBuilder();
-        $ast        = $astBuilder->build($tree);
+        $astBuilder->build($tree);
 
-        // 5. generar dot
-        $dot = astToDotString($ast);
-        $sep = str_repeat('=', 60);
-        file_put_contents('php://stderr', "\n{$sep}\n AST — Graphviz DOT\n{$sep}\n{$dot}\n{$sep}\n\n");
-
-        // 6. interpretar
+        // 5. interpretar
         $interpreter = new GolampiInterpreter();
         $resultado   = $interpreter->run($tree, []);
         $salida      = $resultado['salida'];
@@ -151,7 +106,6 @@ try {
         'salida'  => $salida,
         'errores' => array_merge($parseErrors, $semErrors),
         'tabla'   => $tabla,
-        'dot'     => $dot,
     ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
 
 } catch (\Throwable $e) {
