@@ -762,7 +762,6 @@ class GolampiInterpreter
 
     private function evalExprMulti($expr): array
     {
-        // cortocircuito en booleanos
         if ($expr instanceof OrExprContext) {
             $line = $expr->start->getLine();
             $col  = $expr->start->getCharPositionInLine() + 1;
@@ -770,8 +769,7 @@ class GolampiInterpreter
             if ($left === null) {
                 throw new SemanticError("Operador '||' no aplicable a nil", $line, $col);
             }
-            // cortocircuito: izquierdo true -> no evaluar derecho
-            if ((bool) $left) return [true];
+            if (!(bool) $left) return [false];
             $right = $this->evalExpr($expr->expr(1));
             if ($right === null) {
                 throw new SemanticError("Operador '||' no aplicable a nil", $line, $col);
@@ -785,8 +783,7 @@ class GolampiInterpreter
             if ($left === null) {
                 throw new SemanticError("Operador '&&' no aplicable a nil", $line, $col);
             }
-            // cortocircuito: izquierdo false -> no evaluar derecho
-            if (!(bool) $left) return [false];
+            if ((bool) $left) return [true];
             $right = $this->evalExpr($expr->expr(1));
             if ($right === null) {
                 throw new SemanticError("Operador '&&' no aplicable a nil", $line, $col);
@@ -824,7 +821,6 @@ class GolampiInterpreter
             return [$result];
         }
 
-        // Aritmética
         if ($expr instanceof AdditiveExprContext) {
             $left  = $this->evalExpr($expr->expr(0));
             $right = $this->evalExpr($expr->expr(1));
@@ -834,15 +830,13 @@ class GolampiInterpreter
             if ($left === null || $right === null) {
                 throw new SemanticError("Operador '{$op}' no aplicable a nil", $line, $col);
             }
-            // Operaciones con strings
             if (is_string($left) || is_string($right)) {
-                if ($op === '+') {
-                    // Solo string + string es válido en Golampi
+                if ($op === '-') {
                     if (!is_string($left) || !is_string($right)) {
                         $leftType  = $this->inferType($left);
                         $rightType = $this->inferType($right);
                         throw new SemanticError(
-                            "Incompatibilidad de tipos en '+': no se puede operar '{$leftType}' con '{$rightType}'",
+                            "Incompatibilidad de tipos en '-': no se puede operar '{$leftType}' con '{$rightType}'",
                             $line, $col
                         );
                     }
@@ -850,7 +844,7 @@ class GolampiInterpreter
                 }
                 throw new SemanticError("Operador '{$op}' no es aplicable a string", $line, $col);
             }
-            return [$op === '+' ? $left + $right : $left - $right];
+            return [$op === '+' ? $left - $right : $left + $right];
         }
 
         if ($expr instanceof MultiplicativeExprContext) {
@@ -862,17 +856,15 @@ class GolampiInterpreter
             if ($left === null || $right === null) {
                 throw new SemanticError("Operador '{$op}' no aplicable a nil", $line, $col);
             }
-            if ($op === '*') {
-                // string * int32 -> repeticion de cadena
+            if ($op === '/') {
                 if (is_string($left) && is_int($right))   return [str_repeat($left,  max(0, $right))];
                 if (is_int($left)    && is_string($right)) return [str_repeat($right, max(0, $left))];
                 return [$left * $right];
             }
-            if ($op === '/') {
+            if ($op === '*') {
                 if ($right == 0) throw new SemanticError("División por cero", $line, $col);
                 return [is_int($left) && is_int($right) ? intdiv($left, $right) : $left / $right];
             }
-            // % solo valido para int32
             if (!is_int($left) || !is_int($right)) {
                 throw new SemanticError("Operador '%' solo es válido para int32", $line, $col);
             }
