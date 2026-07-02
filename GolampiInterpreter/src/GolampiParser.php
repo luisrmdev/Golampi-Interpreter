@@ -1,10 +1,10 @@
 <?php
 
 /*
- * Generated from Golampi.g4 by ANTLR 4.13.1
+ * Generated from src/Golampi.g4 by ANTLR 4.13.2
  */
 
-namespace Context {
+namespace {
 	use Antlr\Antlr4\Runtime\Atn\ATN;
 	use Antlr\Antlr4\Runtime\Atn\ATNDeserializer;
 	use Antlr\Antlr4\Runtime\Atn\ParserATNSimulator;
@@ -360,7 +360,7 @@ namespace Context {
 				return;
 			}
 
-			RuntimeMetaData::checkVersion('4.13.1', RuntimeMetaData::VERSION);
+			RuntimeMetaData::checkVersion('4.13.2', RuntimeMetaData::VERSION);
 
 			$atn = (new ATNDeserializer())->deserialize(self::SERIALIZED_ATN);
 
@@ -2766,15 +2766,14 @@ namespace Context {
 	}
 }
 
-namespace Context\Context {
+namespace Context {
 	use Antlr\Antlr4\Runtime\ParserRuleContext;
 	use Antlr\Antlr4\Runtime\Token;
 	use Antlr\Antlr4\Runtime\Tree\ParseTreeVisitor;
 	use Antlr\Antlr4\Runtime\Tree\TerminalNode;
 	use Antlr\Antlr4\Runtime\Tree\ParseTreeListener;
-	use Context\GolampiParser;
-	use Context\GolampiVisitor;
-	use Context\GolampiListener;
+	use GolampiParser;
+	use GolampiVisitor;
 
 	class ProgramContext extends ParserRuleContext
 	{
@@ -2804,20 +2803,6 @@ namespace Context\Context {
 
 	        return $this->getTypedRuleContext(TopDeclContext::class, $index);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterProgram($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitProgram($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -2860,20 +2845,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ConstDeclContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterTopDecl($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitTopDecl($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -2932,20 +2903,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ReturnTypeContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterFuncDecl($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitFuncDecl($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -2987,20 +2944,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::RPAREN, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterReturnType($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitReturnType($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -3048,20 +2991,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::COMMA, $index);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterTypeList($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitTypeList($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3108,20 +3037,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::COMMA, $index);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterParamList($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitParamList($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3153,20 +3068,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(Type_Context::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterParam($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitParam($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -3211,20 +3112,6 @@ namespace Context\Context {
 
 	        return $this->getTypedRuleContext(StmtContext::class, $index);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterBlock($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitBlock($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -3274,20 +3161,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::SEMI, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtReturn($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtReturn($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3317,20 +3190,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::SEMI, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtContinue($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtContinue($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3354,20 +3213,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(BlockContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtBlock($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtBlock($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -3398,20 +3243,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::SEMI, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtExpr($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtExpr($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3435,20 +3266,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ForStmtContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtFor($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtFor($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -3479,20 +3296,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::SEMI, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtAssign($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtAssign($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3521,20 +3324,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::SEMI, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtVarDecl($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtVarDecl($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -3565,20 +3354,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::SEMI, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtAugAssign($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtAugAssign($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3608,20 +3383,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::SEMI, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtShortVarDecl($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtShortVarDecl($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3646,20 +3407,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(SwitchStmtContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtSwitch($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtSwitch($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3683,20 +3430,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(IfStmtContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtIf($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtIf($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -3727,20 +3460,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::SEMI, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtIncDec($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtIncDec($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3770,20 +3489,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::SEMI, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtBreak($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtBreak($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3812,20 +3517,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::SEMI, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStmtConstDecl($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStmtConstDecl($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -3874,20 +3565,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ExprListContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterVarDecl($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitVarDecl($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3935,20 +3612,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ExprContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterConstDecl($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitConstDecl($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -3995,20 +3658,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::COMMA, $index);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterIdList($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitIdList($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4046,20 +3695,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ExprListContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterShortVarDecl($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitShortVarDecl($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4096,20 +3731,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ExprListContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterAssignStmt($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitAssignStmt($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -4156,20 +3777,6 @@ namespace Context\Context {
 
 	        return $this->getToken(GolampiParser::COMMA, $index);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterLvalueList($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitLvalueList($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -4219,20 +3826,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(LvalueContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterDerefLvalue($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitDerefLvalue($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4272,20 +3865,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::RBRACK, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterIndexLvalue($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitIndexLvalue($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4309,20 +3888,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::ID, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterSimpleLvalue($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitSimpleLvalue($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -4381,20 +3946,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::DIV_ASSIGN, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterAugAssignStmt($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitAugAssignStmt($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4436,20 +3987,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::DEC, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterIncDecStmt($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitIncDecStmt($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -4515,20 +4052,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(IfStmtContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterIfStmt($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitIfStmt($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4572,20 +4095,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(AssignStmtContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterIfInitAssign($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitIfInitAssign($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4610,20 +4119,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ShortVarDeclContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterIfInitShort($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitIfInitShort($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4647,20 +4142,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(VarDeclContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterIfInitVar($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitIfInitVar($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -4715,20 +4196,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(BlockContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterForWhile($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitForWhile($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4763,20 +4230,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(BlockContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterForClassic($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitForClassic($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4805,20 +4258,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(BlockContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterForInfinite($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitForInfinite($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -4869,20 +4308,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ExprContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterForClause($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitForClause($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4921,20 +4346,6 @@ namespace Context\Context {
 		    $this->copyFrom($context);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterForInitEmpty($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitForInitEmpty($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4959,20 +4370,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(AssignStmtContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterForInitAssign($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitForInitAssign($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -4996,20 +4393,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ShortVarDeclContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterForInitShort($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitForInitShort($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -5049,20 +4432,6 @@ namespace Context\Context {
 		    $this->copyFrom($context);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterForPostEmpty($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitForPostEmpty($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -5086,20 +4455,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(IncDecStmtContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterForPostIncDec($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitForPostIncDec($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -5125,20 +4480,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(AssignStmtContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterForPostAssign($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitForPostAssign($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -5162,20 +4503,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(AugAssignStmtContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterForPostAugAssign($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitForPostAugAssign($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -5230,20 +4557,6 @@ namespace Context\Context {
 
 	        return $this->getTypedRuleContext(CaseClauseContext::class, $index);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterSwitchStmt($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitSwitchStmt($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -5310,20 +4623,6 @@ namespace Context\Context {
 	        return $this->getTypedRuleContext(StmtContext::class, $index);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterSwitchCase($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitSwitchCase($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -5364,20 +4663,6 @@ namespace Context\Context {
 
 	        return $this->getTypedRuleContext(StmtContext::class, $index);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterSwitchDefault($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitSwitchDefault($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -5422,20 +4707,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::RETURN, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterReturnVoid($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitReturnVoid($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -5465,20 +4736,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ExprListContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterReturnWithValue($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitReturnWithValue($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -5505,20 +4762,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ExprContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterExprStmt($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitExprStmt($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -5566,20 +4809,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::COMMA, $index);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterExprList($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitExprList($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -5623,20 +4852,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(PrimaryExprContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterPrimaryExprRule($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitPrimaryExprRule($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -5672,20 +4887,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::AND, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterAndExpr($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitAndExpr($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -5738,20 +4939,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::PERCENT, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterMultiplicativeExpr($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitMultiplicativeExpr($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -5780,20 +4967,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ExprContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterUnaryNot($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitUnaryNot($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -5841,20 +5014,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::MINUS, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterAdditiveExpr($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitAdditiveExpr($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -5884,20 +5043,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ExprContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterAddressOf($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitAddressOf($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -5926,20 +5071,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ExprContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterUnaryMinus($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitUnaryMinus($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -6007,20 +5138,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::GE, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterRelationalExpr($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitRelationalExpr($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6057,20 +5174,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::OR, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterOrExpr($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitOrExpr($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6099,20 +5202,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ExprContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterDeref($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitDeref($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -6157,20 +5246,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(OperandContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterOperandExpr($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitOperandExpr($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6210,20 +5285,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ExprListContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterCallExpr($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitCallExpr($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6262,20 +5323,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::RBRACK, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterIndexExpr($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitIndexExpr($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -6326,20 +5373,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ExprListContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterMethodCallExpr($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitMethodCallExpr($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6383,20 +5416,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(LiteralContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterLiteralOperand($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitLiteralOperand($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6431,20 +5450,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::RPAREN, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterParenExpr($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitParenExpr($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6468,20 +5473,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::ID, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterIdentOperand($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitIdentOperand($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -6526,20 +5517,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::FLOAT_LIT, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterFloatLit($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitFloatLit($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6563,20 +5540,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::NIL, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterNilLit($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitNilLit($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -6602,20 +5565,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::INT_LIT, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterIntLit($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitIntLit($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6639,20 +5588,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ArrayLitContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterArrayLiteral($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitArrayLiteral($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -6678,20 +5613,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::BOOL_LIT, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterBoolLit($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitBoolLit($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6716,20 +5637,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::RUNE_LIT, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterRuneLit($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitRuneLit($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6753,20 +5660,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::STRING_LIT, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStringLit($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStringLit($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -6809,20 +5702,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ArrayElementsContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterArrayLit($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitArrayLit($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -6870,20 +5749,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::COMMA, $index);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterArrayElements($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitArrayElements($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6927,20 +5792,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ExprContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterExprArrayElement($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitExprArrayElement($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -6975,20 +5826,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ArrayElementsContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterImplicitArrayElement($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitImplicitArrayElement($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -7012,20 +5849,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ArrayLitContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterExplicitArrayElement($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitExplicitArrayElement($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -7085,20 +5908,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(Type_Context::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterTypeArray($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitTypeArray($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -7133,20 +5942,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(Type_Context::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterTypeSlice($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitTypeSlice($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -7176,20 +5971,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(Type_Context::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterTypePointer($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitTypePointer($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -7213,20 +5994,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(PrimitiveTypeContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterTypePrimitive($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitTypePrimitive($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -7286,20 +6053,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(ArrayTypeContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterMultiDimArrayType($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitMultiDimArrayType($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -7334,20 +6087,6 @@ namespace Context\Context {
 	    	return $this->getTypedRuleContext(PrimitiveTypeContext::class, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterSliceBaseType($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitSliceBaseType($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -7381,20 +6120,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(ArrayTypeContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterSliceMultiDimType($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitSliceMultiDimType($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -7434,20 +6159,6 @@ namespace Context\Context {
 	    {
 	    	return $this->getTypedRuleContext(PrimitiveTypeContext::class, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterBaseDimArrayType($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitBaseDimArrayType($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -7492,20 +6203,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::FLOAT32, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterFloat32Type($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitFloat32Type($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -7529,20 +6226,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::BOOL_TYPE, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterBoolType($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitBoolType($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
@@ -7568,20 +6251,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::RUNE_TYPE, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterRuneType($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitRuneType($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -7606,20 +6275,6 @@ namespace Context\Context {
 	        return $this->getToken(GolampiParser::STRING_TYPE, 0);
 	    }
 
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterStringType($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitStringType($this);
-		    }
-		}
-
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{
 			if ($visitor instanceof GolampiVisitor) {
@@ -7643,20 +6298,6 @@ namespace Context\Context {
 	    {
 	        return $this->getToken(GolampiParser::INT32, 0);
 	    }
-
-		public function enterRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->enterInt32Type($this);
-		    }
-		}
-
-		public function exitRule(ParseTreeListener $listener): void
-		{
-			if ($listener instanceof GolampiListener) {
-			    $listener->exitInt32Type($this);
-		    }
-		}
 
 		public function accept(ParseTreeVisitor $visitor): mixed
 		{

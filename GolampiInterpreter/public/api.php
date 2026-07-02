@@ -1,122 +1,71 @@
 <?php
-
-header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type');
-
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(204);
-    exit;
-}
-
-// autoloaders
+header('Content-Type: application/json');
 require_once __DIR__ . '/../vendor/autoload.php';
 
-// archivos generados por ANTLR4 (namespace global)
-require_once __DIR__ . '/../src/GolampiLexer.php';
-require_once __DIR__ . '/../src/GolampiParser.php';
-require_once __DIR__ . '/../src/ContextAliases.php';
-require_once __DIR__ . '/../src/GolampiListener.php';
-require_once __DIR__ . '/../src/GolampiBaseListener.php';
-
-// interprete
-require_once __DIR__ . '/../src/Interpreter/Signals.php';
-require_once __DIR__ . '/../src/Interpreter/Environment.php';
-require_once __DIR__ . '/../src/Interpreter/GolampiErrorListener.php';
-require_once __DIR__ . '/../src/Interpreter/GolampiErrorStrategy.php';
-require_once __DIR__ . '/../src/Interpreter/GolampiASTBuilder.php';
-require_once __DIR__ . '/../src/Interpreter/GolampiInterpreter.php';
-
-use Antlr\Antlr4\Runtime\InputStream;
 use Antlr\Antlr4\Runtime\CommonTokenStream;
-use Context\GolampiLexer;
-use Context\GolampiParser;
+use Antlr\Antlr4\Runtime\InputStream;
+use Compiler\GolampiCompilerVisitor;
 
-// obtener codigo fuente
-$inputData = file_get_contents('php://input');
-$request   = json_decode($inputData, true);
+$inputData = json_decode(file_get_contents('php://input'), true);
+$code = $inputData['code'] ?? '';
 
-// Acepta tanto 'codigo_fuente' como 'código_fuente' por compatibilidad
-$codigoGolampi = $request['codigo_fuente'] ?? $request['código_fuente'] ?? null;
-
-if ($codigoGolampi === null) {
-    http_response_code(400);
-    echo json_encode([
-        'error'   => 'No se recibió el código fuente',
-        'salida'  => '',
-        'errores' => [],
-        'tabla'   => [],
-    ]);
+if (empty($code)) {
+    echo json_encode(['success' => false, 'error' => 'Código vacío']);
     exit;
 }
 
-// pipeline antlr4
-try {
-    // 1. lexer
-    $inputStream = InputStream::fromString($codigoGolampi);
-    $lexer       = new GolampiLexer($inputStream);
-    $lexer->removeErrorListeners();
-    $lexErrorListener = new GolampiErrorListener('lex');
-    $lexer->addErrorListener($lexErrorListener);
 
-    // 2. token stream + parser
-    $tokenStream = new CommonTokenStream($lexer);
-    $parser      = new GolampiParser($tokenStream);
-    $parser->removeErrorListeners();
-    $synErrorListener = new GolampiErrorListener('syntax');
-    $parser->addErrorListener($synErrorListener);
-    $parser->setErrorHandler(new GolampiErrorStrategy());
+$inputStream = InputStream::fromString($code);
+$lexer = new \GolampiLexer($inputStream);
+$errorListener = new \Compiler\GolampiErrorListener();
+$lexer->removeErrorListeners();
+$lexer->addErrorListener($errorListener);
 
-    // 3. parse
-    $tree = $parser->program();
+$tokens = new CommonTokenStream($lexer);
+$parser = new \GolampiParser($tokens);
+$parser->removeErrorListeners();
+$parser->addErrorListener($errorListener);
 
-    // errores de lex y sintaxis
-    $parseErrors = array_merge(
-        $lexErrorListener->getErrors(),
-        $synErrorListener->getErrors()
-    );
+$tree = $parser->program();
 
-    $salida    = '';
-    $semErrors = [];
-    $tabla     = [];
 
-    try {
-        // 4. construir ast
-        $astBuilder = new GolampiASTBuilder();
-        $astBuilder->build($tree);
-
-        // 5. interpretar
-        $interpreter = new GolampiInterpreter();
-        $resultado   = $interpreter->run($tree, []);
-        $salida      = $resultado['salida'];
-        $semErrors   = $resultado['errores'];
-        $tabla       = $resultado['tabla'];
-    } catch (\Throwable $e) {
-        $semErrors[] = [
-            'tipo'        => 'Interno',
-            'descripcion' => 'Error al procesar el árbol sintáctico: ' . $e->getMessage(),
-            'linea'       => 0,
-            'columna'     => 0,
-        ];
-    }
-
-    // Devolver todos los errores de las tres fases juntos
-    echo json_encode([
-        'salida'  => $salida,
-        'errores' => array_merge($parseErrors, $semErrors),
-        'tabla'   => $tabla,
-    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-
-} catch (\Throwable $e) {
-    echo json_encode([
-        'salida'  => '',
-        'errores' => [[
-            'tipo'        => 'Interno',
-            'descripcion' => $e->getMessage(),
-            'linea'       => 0,
-            'columna'     => 0,
-        ]],
-        'tabla'   => [],
-    ], JSON_UNESCAPED_UNICODE);
+$visitor = new GolampiCompilerVisitor();
+foreach ($errorListener->getErrors() as $err) {
+    $visitor->addExternalError($err['type'], $err['desc'], $err['line'], $err['col']);
 }
+$visitor->visit($tree);
+
+
+file_put_contents('symbol_table.html', $visitor->generateSymbolTableHTML());
+file_put_contents('errors.html', $visitor->generateErrorReportHTML());
+
+$executionOutput = "";
+$asm = "";
+
+if ($visitor->hasErrors()) {
+    $executionOutput = "Hay errores de compilación (léxicos, sintácticos o semánticos).\nPor favor revise el reporte de errores para más detalles.\n--- Fin de Ejecución ---";
+} else {
+    
+    $asm = $visitor->getOutput();
+    $tmpFileBase = 'web_input';
+    file_put_contents("$tmpFileBase.s", $asm);
+
+    
+    exec("aarch64-linux-gnu-as $tmpFileBase.s -o $tmpFileBase.o 2>&1", $outAs, $retAs);
+    exec("aarch64-linux-gnu-ld $tmpFileBase.o -o $tmpFileBase.bin 2>&1", $outLd, $retLd);
+
+    if ($retAs === 0 && $retLd === 0) {
+        
+        $executionOutput = shell_exec("qemu-aarch64 ./$tmpFileBase.bin 2>&1");
+        $executionOutput .= "\n--- Fin de Ejecución ---";
+    } else {
+        $executionOutput = "Error de ensamblado/enlace:\n" . implode("\n", array_merge($outAs, $outLd));
+    }
+}
+
+echo json_encode([
+    'success' => strpos($executionOutput, '--- Fin de Ejecución ---') !== false,
+    'asm' => $asm,
+    'execution' => $executionOutput,
+    'error' => $executionOutput
+]);

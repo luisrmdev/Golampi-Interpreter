@@ -1,10 +1,10 @@
 <?php
 
 /*
- * Generated from Golampi.g4 by ANTLR 4.13.1
+ * Generated from src/Golampi.g4 by ANTLR 4.13.2
  */
 
-namespace Context {
+namespace {
 	use Antlr\Antlr4\Runtime\Atn\ATNDeserializer;
 	use Antlr\Antlr4\Runtime\Atn\LexerATNSimulator;
 	use Antlr\Antlr4\Runtime\Lexer;
@@ -350,7 +350,7 @@ namespace Context {
 				return;
 			}
 
-			RuntimeMetaData::checkVersion('4.13.1', RuntimeMetaData::VERSION);
+			RuntimeMetaData::checkVersion('4.13.2', RuntimeMetaData::VERSION);
 
 			$atn = (new ATNDeserializer())->deserialize(self::SERIALIZED_ATN);
 

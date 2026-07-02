@@ -1,10 +1,9 @@
 <?php
 
 /*
- * Generated from Golampi.g4 by ANTLR 4.13.1
+ * Generated from src/Golampi.g4 by ANTLR 4.13.2
  */
 
-namespace Context;
 use Antlr\Antlr4\Runtime\Tree\AbstractParseTreeVisitor;
 
 /**

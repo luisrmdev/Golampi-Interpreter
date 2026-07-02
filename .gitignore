@@ -1,19 +1,24 @@
-*.pdf
-*.jpg
-*.jpeg
-*.png
-*.go
+# ANTLR
+antlr-4.13.1-complete.jar
+src/*.interp
+src/*.tokens
 
-# ANTLR4 generated
-*.tokens
-*.interp
-*.java
-*.class
-.antlr/
+# PHP dependencies
+/vendor/
 
-# PHP
-vendor/
+# Compiled files & core dumps
+*.s
+*.o
+*.bin
+*.core
 
-# OS
+# Test files & scripts
+*.gol
+patch_fix.php
+
+# OS files
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log
