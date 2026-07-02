@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Golampi - Intérprete OLC2</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="barraAcciones">
+      <span id="tituloApp">Golampi Interpreter</span>
+      <div class="grupo-botones">
+        <button id="btnNuevo" class="btn-accion">Nuevo Archivo</button>
+        <button id="btnAbrir" class="btn-accion">Abrir Archivo</button>
+        <input
+          type="file"
+          id="fileInput"
+          accept=".golampi,.go,.txt"
+          style="display: none"
+        />
+        <button id="btnGuardar" class="btn-accion">Guardar Código</button>
+        <button id="btnRun" class="btn-ejecutar">Ejecutar / Analizar</button>
+        <button id="btnLimpiarConsola" class="btn-limpiar">
+          Limpiar Consola
+        </button>
+      </div>
+      <span id="nombreArchivo">sin_titulo.golampi</span>
+    </div>
+
+    <div id="areaMain">
+      <div id="panelIzquierdo">
+        <div class="label-panel">Editor de Código</div>
+        <textarea
+          id="txtEditor"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+        ></textarea>
+        <div id="consolePanel">
+          <div class="label-panel label-panel-consola">Consola de Salida</div>
+          <pre id="consoleOutput"></pre>
+        </div>
+      </div>
+
+      <div id="panel-reportes">
+        <div class="titulo-reportes">Reportes</div>
+        <button id="btnDescargarResultado" class="btn-reporte">
+          Descargar Resultado
+        </button>
+        <button id="btnDescargarErrores" class="btn-reporte">
+          Descargar Errores
+        </button>
+        <button id="btnDescargarTabla" class="btn-reporte">
+          Descargar Tabla de Símbolos
+        </button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
